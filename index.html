@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menus de la semaine</title>
+<meta name="theme-color" content="#ffd034">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#3b1a24;--mut:#775562;--line:#f5e3d3;--band:#ffd034;--onband:#3b1a24;--acc:#d42c19;--soft:#fff1bf}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,Roboto,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+.w{max-width:760px;margin:auto;padding-inline:18px}
+h1,h2,h3,p,ul,ol{margin:0}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,.plat,.rec b{font-family:"Baloo 2",Nunito,Roboto,sans-serif}
+button{min-height:44px;background:var(--soft);border:2px solid transparent;border-radius:14px;padding:6px 14px;font-weight:600;cursor:pointer}
+button.main{background:var(--acc);color:#fff;font-weight:800}
+input[type=search],input[type=text],select{min-height:44px;font-size:16px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:6px 12px;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rap{color:var(--acc);font-weight:700}
+.air{color:#1f639c;font-weight:700}.fle{color:#2f7d31;font-weight:700}.rap,.air,.fle{white-space:nowrap}.rap+.air,.air+.fle{margin-left:6px}
+.mut{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:var(--onband);padding:18px 0 14px}
+header .w{position:relative}
+header svg{position:absolute;right:14px;top:-8px;width:clamp(112px,33vw,150px);height:auto}
+header+.nappe{height:18px;background:repeating-linear-gradient(90deg,rgba(212,44,25,.62) 0 9px,transparent 9px 18px),repeating-linear-gradient(0deg,rgba(212,44,25,.62) 0 9px,transparent 9px 18px),#fff}
+h1{font-size:clamp(28px,8vw,36px);line-height:1.05;font-weight:800;padding-right:clamp(118px,35vw,165px);min-height:2.1em;display:flex;align-items:center}
+.sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.step{display:flex;align-items:center;gap:10px;font-weight:800}
+.step button{background:#fff;width:44px;padding:0;font-size:22px;line-height:1}
+</style>
+<header><div class="w">
+  <svg viewBox="0 0 150 120" aria-hidden="true"><path d="M52 24c-6-7 5-10 0-18M75 18c-6-7 5-10 0-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M100 62 116 20c3-7 13-4 11 4l-9 40z" fill="#f47b20"/><path d="M108 42l9 3M112 31l6 2" stroke="#c95a0c" stroke-width="2.5" stroke-linecap="round"/><path d="M120 18c-4-9-1-15 2-18 2 5 3 9 2 14 4-6 8-8 13-8-2 7-6 12-13 14z" fill="#3f9b3a"/><path d="M36 62c-14-10-16-24-9-33 9 3 14 10 15 18 4-8 11-12 19-11 1 12-7 22-17 27z" fill="#57b04a"/><path d="M40 60c-3-9-7-17-12-25" stroke="#2f7d31" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="74" cy="52" r="19" fill="#e8402a"/><path d="M62 45c2-5 6-7 10-7" stroke="#ff9a86" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M74 36l-9-5 8 1 1-6 3 6 8-2-7 6z" fill="#3f9b3a"/><path d="M24 58h102v32c0 16-12 26-28 26H52c-16 0-28-10-28-26z" fill="#2b7fc4"/><path d="M104 58h22v32c0 16-12 26-28 26h-8c10-6 14-20 14-34z" fill="#1f639c"/><rect x="18" y="54" width="114" height="10" rx="5" fill="#7cc0ee"/><path d="M24 72H12c-7 0-7 14 0 14h12M126 72h12c7 0 7 14 0 14h-12" fill="none" stroke="#1f639c" stroke-width="6"/></svg>
+  <h1 id="titre">Menus de la semaine</h1>
+  <div class="sub"><span id="dates"></span>
+    <div class="step"><button id="moins" aria-label="Une personne de moins">−</button><span id="pers" aria-live="polite"></span><button id="plus" aria-label="Une personne de plus">+</button></div>
+  </div>
+</div></header><div class="nappe"></div>
+
+<style>
+.jour{display:grid;grid-template-columns:60px minmax(0,1fr);gap:2px 14px;padding:16px 0;border-bottom:2px dashed var(--line)}
+.jour>svg{width:60px;height:60px;align-self:center}
+.jour .d{color:var(--acc);font-weight:800;font-size:15px}
+.jour .plat{background:none;border:0;padding:0;text-align:left;min-height:32px;font-size:22px;font-weight:700;line-height:1.1}
+.rien{font-size:19px}button:disabled{opacity:.45;cursor:default}
+.jour .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.jour .act button{font-size:15px;padding:4px 8px;flex:1 1 auto}
+[aria-pressed=true]{background:var(--band);border-color:var(--ink);font-weight:800}
+.bas{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0}
+.bas button{flex:1 1 140px}.bas .main{flex-basis:100%}
+.regl{border-top:1px solid var(--line);padding:6px 0 20px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.regl label{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;margin-top:8px}
+</style>
+<main class="w">
+<section id="v-semaine">
+  <div id="jours"></div>
+  <div class="bas"><button class="main" id="retirer">Proposer autre chose</button><button id="vider">Tout vider</button><button id="suivante">Semaine suivante</button></div>
+  <details class="regl"><summary>Réglages</summary>
+    <label for="maxSem">Temps maximum en semaine<select id="maxSem"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 h</option></select></label>
+    <label for="maxWe">Temps maximum le week-end<select id="maxWe"><option value="45">45 min</option><option value="60">1 h</option><option value="180">3 h</option></select></label>
+  </details>
+</section>
+
+<style>
+.tete{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 4px}
+.exp{display:flex;gap:8px;flex:none}
+#cqr{display:block;width:min(100%,440px);aspect-ratio:1;margin:16px auto;image-rendering:pixelated;background:#fff}
+.rayon{font-size:22px;font-weight:800;color:var(--acc);padding:18px 0 4px}
+.art{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:46px;border-bottom:1px solid var(--line);cursor:pointer}
+.art input{width:22px;height:22px;accent-color:var(--acc)}
+.art b{font-weight:700;white-space:nowrap}
+.art.ok{color:var(--mut)}.art.ok span{text-decoration:line-through}
+.aj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:18px 0 6px}
+</style>
+<section id="v-courses" hidden>
+  <div class="tete"><p id="reste" class="mut" aria-live="polite"></p><div class="exp"><button id="copier">Copier</button><button id="qr">QR code</button></div></div>
+  <form class="aj" id="faj"><input type="text" id="libre" aria-label="Article à ajouter" placeholder="Ajouter un article" autocomplete="off"><button>Ajouter</button></form>
+  <div id="liste"></div>
+  <details class="regl" style="margin-top:20px"><summary>À vérifier dans le placard</summary><p id="placard" class="mut"></p></details>
+</section>
+
+<style>
+.filtres{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0}
+.filtres button{padding:4px 12px;font-size:16px}
+.rec{background:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;text-align:left}
+.rec b{flex:1;font-size:19px;line-height:1.2}.rec small{display:block;font-size:16px}.rec small:empty{display:none}.rec>span{flex:none;white-space:nowrap}
+</style>
+<section id="v-recettes" hidden>
+  <div style="padding-top:16px"><input type="search" id="q" aria-label="Chercher un plat ou un ingrédient" placeholder="Chercher un plat ou un ingrédient"></div>
+  <div class="filtres" id="filtres"></div>
+  <p id="nb" class="mut" aria-live="polite"></p>
+  <div id="recs"></div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+nav a{display:grid;place-items:center;min-height:62px;color:var(--mut);text-decoration:none;font-weight:600;border-top:4px solid transparent}
+nav a[aria-current]{color:var(--ink);font-weight:800;border-color:var(--acc);background:var(--soft)}
+dialog{width:min(680px,100%);max-width:100%;max-height:100%;height:100%;margin:auto;border:0;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.fiche{padding:18px 18px 30px}
+.fiche h2{font-size:30px;line-height:1.08;font-weight:800;margin:14px 0 6px}
+.fiche h3{font-size:20px;margin:22px 0 4px}
+.fiche li.i{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.fiche li.i b{flex:none;white-space:nowrap}
+.fiche ul{list-style:none;padding:0}.fiche ol{padding-left:24px}.fiche ol li{padding:5px 0}
+.poser{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:22px}
+#toast{position:fixed;left:16px;right:16px;bottom:74px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#toast button{background:none;border:0;font-weight:800;text-decoration:underline}
+</style>
+<nav aria-label="Écrans"><a href="#semaine">Semaine</a><a href="#courses">Courses</a><a href="#recettes">Recettes</a></nav>
+<dialog id="dlg" aria-labelledby="dt"><div class="fiche" id="fiche"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button>Annuler</button></div>
+
+<script>/* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT ; version qrcode-terminal (Apache 2.0) */
+{const M={"./QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},
+"./QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},
+"./QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},
+"./QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},
+"./QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},
+"./QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},
+"./QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},
+"./QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},
+"./QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},
+"./index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},C={},req=n=>{if(!C[n]){C[n]={exports:{}};M[n](C[n],C[n].exports,req)}return C[n].exports};window.QRCode=req("./index")}</script>
+<script type="application/json" id="data">{
+  "ingredients": {
+    "pates": {"nom": "Pâtes", "rayon": "Épicerie", "unite": "g"},
+    "riz": {"nom": "Riz", "rayon": "Épicerie", "unite": "g"},
+    "semoule": {"nom": "Semoule", "rayon": "Épicerie", "unite": "g"},
+    "lentilles_vertes": {"nom": "Lentilles vertes sèches", "rayon": "Épicerie", "unite": "g"},
+    "lentilles_corail": {"nom": "Lentilles corail", "rayon": "Épicerie", "unite": "g"},
+    "pois_chiches": {"nom": "Pois chiches en conserve (égouttés)", "rayon": "Épicerie", "unite": "g"},
+    "haricots_rouges": {"nom": "Haricots rouges en conserve (égouttés)", "rayon": "Épicerie", "unite": "g"},
+    "tomates_concassees": {"nom": "Tomates concassées", "rayon": "Épicerie", "unite": "g"},
+    "lait_coco": {"nom": "Lait de coco", "rayon": "Épicerie", "unite": "ml"},
+    "thon": {"nom": "Thon en conserve (égoutté)", "rayon": "Épicerie", "unite": "g"},
+    "farine": {"nom": "Farine", "rayon": "Épicerie", "unite": "g"},
+    "tortillas": {"nom": "Tortillas de blé", "rayon": "Épicerie", "unite": "piece"},
+    "pate_brisee": {"nom": "Pâte brisée", "rayon": "Frais", "unite": "piece"},
+    "oeuf": {"nom": "Œufs", "rayon": "Frais", "unite": "piece"},
+    "lait": {"nom": "Lait", "rayon": "Frais", "unite": "ml"},
+    "creme": {"nom": "Crème fraîche", "rayon": "Frais", "unite": "g"},
+    "beurre": {"nom": "Beurre", "rayon": "Frais", "unite": "g"},
+    "fromage_rape": {"nom": "Fromage râpé", "rayon": "Frais", "unite": "g"},
+    "feta": {"nom": "Feta", "rayon": "Frais", "unite": "g"},
+    "lardons": {"nom": "Lardons", "rayon": "Frais", "unite": "g"},
+    "jambon": {"nom": "Jambon blanc (tranches)", "rayon": "Frais", "unite": "piece"},
+    "poulet": {"nom": "Blanc de poulet", "rayon": "Boucherie", "unite": "g"},
+    "boeuf_hache": {"nom": "Bœuf haché", "rayon": "Boucherie", "unite": "g"},
+    "saucisse": {"nom": "Saucisses de Toulouse", "rayon": "Boucherie", "unite": "piece"},
+    "saumon": {"nom": "Pavé de saumon", "rayon": "Poissonnerie", "unite": "g"},
+    "cabillaud": {"nom": "Dos de cabillaud", "rayon": "Poissonnerie", "unite": "g"},
+    "pomme_de_terre": {"nom": "Pommes de terre", "rayon": "Fruits et légumes", "unite": "g"},
+    "carotte": {"nom": "Carottes", "rayon": "Fruits et légumes", "unite": "g"},
+    "oignon": {"nom": "Oignons", "rayon": "Fruits et légumes", "unite": "piece"},
+    "poireau": {"nom": "Poireaux", "rayon": "Fruits et légumes", "unite": "g"},
+    "courgette": {"nom": "Courgettes", "rayon": "Fruits et légumes", "unite": "g"},
+    "aubergine": {"nom": "Aubergines", "rayon": "Fruits et légumes", "unite": "g"},
+    "poivron": {"nom": "Poivrons", "rayon": "Fruits et légumes", "unite": "g"},
+    "tomate": {"nom": "Tomates", "rayon": "Fruits et légumes", "unite": "g"},
+    "potimarron": {"nom": "Potimarron", "rayon": "Fruits et légumes", "unite": "g"},
+    "champignon": {"nom": "Champignons de Paris", "rayon": "Fruits et légumes", "unite": "g"},
+    "brocoli": {"nom": "Brocoli", "rayon": "Fruits et légumes", "unite": "g"},
+    "epinards": {"nom": "Épinards frais", "rayon": "Fruits et légumes", "unite": "g"},
+    "salade": {"nom": "Salade verte", "rayon": "Fruits et légumes", "unite": "g"},
+    "citron": {"nom": "Citrons", "rayon": "Fruits et légumes", "unite": "piece"},
+    "endive": {"nom": "Endives", "rayon": "Fruits et légumes", "unite": "g"},
+    "noix": {"nom": "Cerneaux de noix", "rayon": "Épicerie", "unite": "g"},
+    "gorgonzola": {"nom": "Gorgonzola", "rayon": "Frais", "unite": "g"},
+    "moules": {"nom": "Moules", "rayon": "Poissonnerie", "unite": "g"},
+    "echalote": {"nom": "Échalotes", "rayon": "Fruits et légumes", "unite": "piece"},
+    "vin_blanc": {"nom": "Vin blanc sec", "rayon": "Épicerie", "unite": "ml"},
+    "pain": {"nom": "Pain", "rayon": "Boulangerie", "unite": "g"},
+    "saint_jacques": {"nom": "Noix de Saint-Jacques", "rayon": "Poissonnerie", "unite": "g"},
+    "celeri_rave": {"nom": "Céleri-rave", "rayon": "Fruits et légumes", "unite": "g"},
+    "pomme": {"nom": "Pommes", "rayon": "Fruits et légumes", "unite": "piece"},
+    "dinde": {"nom": "Sauté de dinde", "rayon": "Boucherie", "unite": "g"},
+    "fruits_de_mer": {"nom": "Mélange de fruits de mer surgelé", "rayon": "Surgelés", "unite": "g"},
+    "crevette": {"nom": "Crevettes cuites décortiquées", "rayon": "Poissonnerie", "unite": "g"},
+    "petits_pois": {"nom": "Petits pois surgelés", "rayon": "Surgelés", "unite": "g"},
+    "croute_feuilletee": {"nom": "Croûtes feuilletées (vol-au-vent)", "rayon": "Boulangerie", "unite": "piece"},
+    "chapelure": {"nom": "Chapelure", "rayon": "Épicerie", "unite": "g"},
+    "cornichon": {"nom": "Cornichons", "rayon": "Épicerie", "unite": "g"},
+    "mayonnaise": {"nom": "Mayonnaise", "rayon": "Épicerie", "unite": "g"},
+    "boeuf_mijoter": {"nom": "Bœuf à mijoter", "rayon": "Boucherie", "unite": "g"},
+    "biere": {"nom": "Bière brune", "rayon": "Épicerie", "unite": "ml"},
+    "pain_epices": {"nom": "Pain d'épices", "rayon": "Épicerie", "unite": "g"},
+    "choucroute": {"nom": "Choucroute cuite", "rayon": "Frais", "unite": "g"},
+    "saucisse_fumee": {"nom": "Saucisses fumées", "rayon": "Frais", "unite": "piece"},
+    "petit_sale": {"nom": "Petit salé demi-sel", "rayon": "Boucherie", "unite": "g"},
+    "reblochon": {"nom": "Reblochon", "rayon": "Frais", "unite": "g"},
+    "lapin": {"nom": "Lapin en morceaux", "rayon": "Boucherie", "unite": "g"},
+    "pruneau": {"nom": "Pruneaux dénoyautés", "rayon": "Épicerie", "unite": "g"},
+    "poisson_soupe": {"nom": "Poissons blancs variés en morceaux", "rayon": "Poissonnerie", "unite": "g"},
+    "fenouil": {"nom": "Fenouil", "rayon": "Fruits et légumes", "unite": "g"},
+    "canard_confit": {"nom": "Cuisses de canard confites", "rayon": "Frais", "unite": "piece"},
+    "haricots_blancs": {"nom": "Haricots blancs en conserve (égouttés)", "rayon": "Épicerie", "unite": "g"},
+    "cuisse_poulet": {"nom": "Cuisses de poulet", "rayon": "Boucherie", "unite": "piece"},
+    "vin_rouge": {"nom": "Vin rouge", "rayon": "Épicerie", "unite": "ml"},
+    "parmesan": {"nom": "Parmesan", "rayon": "Frais", "unite": "g"},
+    "mozzarella": {"nom": "Mozzarella", "rayon": "Frais", "unite": "g"},
+    "gigot": {"nom": "Gigot d'agneau (avec os)", "rayon": "Boucherie", "unite": "g"},
+    "miel": {"nom": "Miel", "rayon": "Épicerie", "unite": "g"},
+    "navet": {"nom": "Navets", "rayon": "Fruits et légumes", "unite": "g"},
+    "emmental": {"nom": "Emmental en tranches", "rayon": "Frais", "unite": "g"},
+    "figue": {"nom": "Figues fraîches", "rayon": "Fruits et légumes", "unite": "piece"},
+    "chevre": {"nom": "Fromage de chèvre", "rayon": "Frais", "unite": "g"},
+    "haricots_verts": {"nom": "Haricots verts", "rayon": "Fruits et légumes", "unite": "g"},
+    "olives": {"nom": "Olives noires", "rayon": "Épicerie", "unite": "g"},
+    "concombre": {"nom": "Concombre", "rayon": "Fruits et légumes", "unite": "g"},
+    "galette_riz": {"nom": "Galettes de riz", "rayon": "Épicerie", "unite": "piece"},
+    "vermicelle_riz": {"nom": "Vermicelles de riz", "rayon": "Épicerie", "unite": "g"},
+    "menthe": {"nom": "Menthe fraîche", "rayon": "Fruits et légumes", "unite": "g"},
+    "persil_frais": {"nom": "Persil frais", "rayon": "Fruits et légumes", "unite": "g"},
+    "boulgour": {"nom": "Boulgour", "rayon": "Épicerie", "unite": "g"},
+    "coriandre": {"nom": "Coriandre fraîche", "rayon": "Fruits et légumes", "unite": "g"},
+    "yaourt": {"nom": "Yaourt nature", "rayon": "Frais", "unite": "g"},
+    "pain_mie": {"nom": "Pain de mie (tranches)", "rayon": "Boulangerie", "unite": "piece"},
+    "pesto": {"nom": "Pesto", "rayon": "Épicerie", "unite": "g"},
+    "ricotta": {"nom": "Ricotta", "rayon": "Frais", "unite": "g"},
+    "pates_fraiches": {"nom": "Feuilles de lasagnes fraîches", "rayon": "Frais", "unite": "g"},
+    "butternut": {"nom": "Butternut", "rayon": "Fruits et légumes", "unite": "g"},
+    "chou_kale": {"nom": "Chou kale", "rayon": "Fruits et légumes", "unite": "g"},
+    "mandarine": {"nom": "Mandarines", "rayon": "Fruits et légumes", "unite": "piece"},
+    "betterave": {"nom": "Betteraves cuites", "rayon": "Fruits et légumes", "unite": "g"},
+    "avocat": {"nom": "Avocats", "rayon": "Fruits et légumes", "unite": "piece"},
+    "chou_fleur": {"nom": "Chou-fleur", "rayon": "Fruits et légumes", "unite": "g"},
+    "quinoa": {"nom": "Quinoa", "rayon": "Épicerie", "unite": "g"},
+    "maigre": {"nom": "Filet de maigre", "rayon": "Poissonnerie", "unite": "g"},
+    "farine_mais": {"nom": "Farine de maïs précuite (arepas)", "rayon": "Épicerie", "unite": "g"},
+    "gambas": {"nom": "Gambas crues", "rayon": "Poissonnerie", "unite": "g"},
+    "gingembre": {"nom": "Gingembre frais", "rayon": "Fruits et légumes", "unite": "g"},
+    "raie": {"nom": "Aile de raie", "rayon": "Poissonnerie", "unite": "g"},
+    "capres": {"nom": "Câpres", "rayon": "Épicerie", "unite": "g"},
+    "steak_hache": {"nom": "Steaks hachés", "rayon": "Boucherie", "unite": "piece"},
+    "truite_fumee": {"nom": "Truite fumée", "rayon": "Poissonnerie", "unite": "g"},
+    "framboise": {"nom": "Framboises", "rayon": "Fruits et légumes", "unite": "g"},
+    "pilon_poulet": {"nom": "Pilons de poulet", "rayon": "Boucherie", "unite": "piece"},
+    "gnocchi": {"nom": "Gnocchis à poêler", "rayon": "Frais", "unite": "g"},
+    "tomate_cerise": {"nom": "Tomates cerises", "rayon": "Fruits et légumes", "unite": "g"},
+    "camembert": {"nom": "Camembert", "rayon": "Frais", "unite": "piece"},
+    "patate_douce": {"nom": "Patates douces", "rayon": "Fruits et légumes", "unite": "g"}
+  },
+  "placard": ["huile d'olive", "sel", "poivre", "ail", "curry", "cumin", "paprika", "herbes de Provence", "moutarde", "vinaigre", "thym", "laurier", "persil", "bouillon cube", "concentré de tomate", "muscade", "piment", "sauce soja"],
+  "recettes": [
+    {"id": 1, "nom": "Pâtes bolognaise", "temps_min": 35, "type": "pates", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pates": 100, "boeuf_hache": 100, "tomates_concassees": 150, "oignon": 0.25, "carotte": 40}, "etapes": ["Faire revenir l'oignon et la carotte en petits dés.", "Ajouter le bœuf et bien le cuire.", "Verser les tomates et laisser mijoter 20 min.", "Servir sur les pâtes cuites."], "tags": []},
+    {"id": 2, "nom": "Pâtes au saumon et poireaux", "temps_min": 25, "type": "poisson", "mois": [1, 2, 3, 4, 9, 10, 11, 12], "ingredients": {"pates": 100, "saumon": 100, "poireau": 120, "creme": 40}, "etapes": ["Faire fondre les poireaux émincés 12 min à feu doux.", "Ajouter le saumon en dés et cuire 5 min.", "Ajouter la crème et mélanger aux pâtes cuites."], "tags": ["rapide"]},
+    {"id": 3, "nom": "Pâtes courgettes et feta", "temps_min": 20, "type": "vege", "mois": [5, 6, 7, 8, 9], "ingredients": {"pates": 100, "courgette": 180, "feta": 40}, "etapes": ["Faire dorer les courgettes en dés avec de l'ail.", "Mélanger aux pâtes cuites avec un peu d'eau de cuisson.", "Émietter la feta."], "tags": ["rapide"]},
+    {"id": 4, "nom": "Poulet au curry et riz", "temps_min": 30, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"poulet": 130, "riz": 70, "lait_coco": 100, "oignon": 0.25}, "etapes": ["Faire revenir l'oignon, puis le poulet en morceaux.", "Ajouter le curry et le lait de coco.", "Laisser mijoter 15 min, jusqu'à ce que le poulet soit cuit à cœur.", "Servir avec le riz."], "tags": ["rapide"]},
+    {"id": 5, "nom": "Dahl de lentilles corail", "temps_min": 30, "type": "vege", "mois": [1, 2, 3, 4, 9, 10, 11, 12], "ingredients": {"lentilles_corail": 70, "lait_coco": 100, "tomates_concassees": 100, "oignon": 0.25, "riz": 60}, "etapes": ["Faire revenir l'oignon avec le curry.", "Ajouter les lentilles, les tomates, le lait de coco et un peu d'eau.", "Cuire 20 min en remuant.", "Servir avec le riz."], "tags": ["rapide"]},
+    {"id": 6, "nom": "Chili con carne", "temps_min": 45, "type": "viande", "mois": [1, 2, 3, 4, 9, 10, 11, 12], "ingredients": {"boeuf_hache": 100, "haricots_rouges": 120, "tomates_concassees": 150, "oignon": 0.25, "riz": 60}, "etapes": ["Faire revenir l'oignon et le bœuf avec cumin et paprika.", "Ajouter les tomates et mijoter 20 min.", "Ajouter les haricots et cuire encore 10 min.", "Servir avec le riz."], "tags": []},
+    {"id": 7, "nom": "Saucisses lentilles", "temps_min": 45, "type": "viande", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"saucisse": 1, "lentilles_vertes": 70, "carotte": 80, "oignon": 0.25}, "etapes": ["Dorer les saucisses, puis les réserver.", "Faire revenir l'oignon et les carottes, ajouter les lentilles et couvrir d'eau.", "Remettre les saucisses et mijoter 30 min.", "Vérifier que les saucisses sont cuites à cœur."], "tags": []},
+    {"id": 8, "nom": "Cabillaud au citron, riz et brocoli", "temps_min": 25, "type": "poisson", "mois": [1, 2, 3, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"cabillaud": 140, "brocoli": 180, "riz": 60, "citron": 0.25}, "etapes": ["Enfourner le poisson 12 à 15 min à 200 °C avec citron et huile.", "Cuire le brocoli à la vapeur.", "Servir avec le riz."], "tags": ["rapide", "airfryer"], "airfryer": "Mode Air Fry. Poisson huilé et citronné : 10 à 12 min à 180 °C. Riz et brocoli à part. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 9, "nom": "Saumon et pommes de terre au four", "temps_min": 45, "type": "poisson", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"saumon": 130, "pomme_de_terre": 250, "citron": 0.25}, "etapes": ["Enfourner les pommes de terre en quartiers 25 min à 200 °C.", "Ajouter le saumon et poursuivre 12 à 15 min.", "Servir avec le citron."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Pommes de terre en quartiers : 20 min à 190 °C en secouant. Saumon ensuite : 8 à 10 min à 180 °C. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 10, "nom": "Quiche lorraine et salade", "temps_min": 50, "type": "oeufs", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pate_brisee": 0.25, "lardons": 45, "oeuf": 0.75, "creme": 50, "lait": 40, "salade": 40}, "etapes": ["Dorer les lardons et les répartir sur la pâte.", "Battre les œufs, la crème et le lait, puis verser.", "Cuire 35 min à 180 °C.", "Servir avec la salade."], "tags": ["airfryer"], "airfryer": "Mode Cuire au four (Bake), directement dans le grand récipient en verre, sans la plaque. Pâte sur papier cuisson, à blanc 8 min à 170 °C, puis garnie : 22 à 27 min à 160 °C, jusqu'à ce que le centre soit pris. Si le dessus brunit trop vite, baissez de 10 °C."},
+    {"id": 11, "nom": "Gratin de courgettes au jambon", "temps_min": 45, "type": "viande", "mois": [5, 6, 7, 8, 9], "ingredients": {"courgette": 300, "jambon": 1, "creme": 50, "oeuf": 0.5, "fromage_rape": 30}, "etapes": ["Faire revenir les courgettes 10 min et bien les égoutter.", "Mélanger avec le jambon, la crème et les œufs.", "Couvrir de fromage et cuire 25 min à 190 °C."], "tags": ["airfryer"], "airfryer": "Mode Cuire au four (Bake), directement dans le grand récipient en verre, sans la plaque. Courgettes revenues et bien égouttées. 18 à 20 min à 170 °C. Si le dessus brunit trop vite, baissez de 10 °C."},
+    {"id": 12, "nom": "Hachis parmentier", "temps_min": 60, "type": "viande", "mois": [1, 2, 3, 4, 9, 10, 11, 12], "ingredients": {"pomme_de_terre": 280, "boeuf_hache": 110, "oignon": 0.25, "lait": 50, "beurre": 10, "fromage_rape": 20}, "etapes": ["Cuire les pommes de terre et les écraser avec le lait et le beurre.", "Faire revenir l'oignon et bien cuire le bœuf.", "Superposer viande et purée, ajouter le fromage.", "Gratiner 20 min à 200 °C."], "tags": ["airfryer"], "airfryer": "Mode Cuire au four (Bake), directement dans le grand récipient en verre, sans la plaque. Viande et purée déjà cuites et chaudes. 12 à 15 min à 190 °C pour gratiner. Si le dessus brunit trop vite, baissez de 10 °C."},
+    {"id": 13, "nom": "Soupe de potimarron et croque-œuf", "temps_min": 40, "type": "vege", "mois": [1, 9, 10, 11, 12], "ingredients": {"potimarron": 300, "pomme_de_terre": 80, "oignon": 0.25, "creme": 20, "oeuf": 1}, "etapes": ["Couper les légumes et les couvrir d'eau.", "Cuire 25 min, puis mixer avec la crème.", "Servir avec un œuf au plat."], "tags": []},
+    {"id": 14, "nom": "Couscous de légumes aux pois chiches", "temps_min": 45, "type": "vege", "mois": [6, 7, 8, 9, 10], "ingredients": {"semoule": 70, "pois_chiches": 100, "carotte": 100, "courgette": 120, "tomates_concassees": 100, "oignon": 0.25}, "etapes": ["Faire revenir l'oignon et les carottes avec du cumin.", "Ajouter les tomates et un peu d'eau, cuire 15 min.", "Ajouter courgettes et pois chiches, cuire 15 min.", "Servir avec la semoule."], "tags": []},
+    {"id": 15, "nom": "Ratatouille et riz", "temps_min": 60, "type": "vege", "mois": [6, 7, 8, 9], "ingredients": {"aubergine": 130, "courgette": 130, "poivron": 80, "tomate": 180, "oignon": 0.25, "riz": 60}, "etapes": ["Faire revenir séparément l'aubergine, la courgette et le poivron.", "Réunir avec l'oignon, les tomates et les herbes.", "Mijoter 35 min et servir avec le riz."], "tags": []},
+    {"id": 16, "nom": "Fajitas au poulet", "temps_min": 25, "type": "viande", "mois": [6, 7, 8, 9, 10], "ingredients": {"tortillas": 2, "poulet": 120, "poivron": 120, "oignon": 0.25, "creme": 20}, "etapes": ["Faire revenir le poulet en lanières avec paprika et cumin.", "Ajouter le poivron et l'oignon, cuire 10 min.", "Garnir les tortillas tièdes avec la crème."], "tags": ["rapide", "airfryer"], "airfryer": "Mode Air Fry. Poulet en lanières, poivron et oignon huilés et épicés : 12 à 15 min à 190 °C en secouant. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 17, "nom": "Omelette aux champignons et salade", "temps_min": 15, "type": "oeufs", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"oeuf": 2.5, "champignon": 100, "fromage_rape": 20, "salade": 50}, "etapes": ["Dorer les champignons.", "Verser les œufs battus et le fromage.", "Cuire à feu moyen et servir avec la salade."], "tags": ["rapide"]},
+    {"id": 18, "nom": "Risotto aux champignons", "temps_min": 35, "type": "vege", "mois": [1, 2, 3, 9, 10, 11, 12], "ingredients": {"riz": 80, "champignon": 130, "oignon": 0.25, "beurre": 10, "fromage_rape": 25}, "etapes": ["Faire revenir l'oignon et les champignons.", "Ajouter le riz (rond de préférence), puis de l'eau chaude ou du bouillon louche par louche.", "Cuire 18 à 20 min.", "Finir avec le beurre et le fromage."], "tags": []},
+    {"id": 19, "nom": "Salade de riz au thon", "temps_min": 25, "type": "poisson", "mois": [5, 6, 7, 8, 9], "ingredients": {"riz": 60, "thon": 70, "tomate": 120, "poivron": 50, "oeuf": 1}, "etapes": ["Cuire le riz, le refroidir vite et le garder au frais.", "Cuire les œufs durs.", "Mélanger le tout avec une vinaigrette."], "tags": ["rapide"]},
+    {"id": 20, "nom": "Crêpes salées épinards et œuf", "temps_min": 35, "type": "vege", "mois": [3, 4, 5, 9, 10, 11], "ingredients": {"farine": 60, "lait": 125, "oeuf": 1.5, "epinards": 120, "fromage_rape": 25}, "etapes": ["Mélanger la farine, le lait et un tiers des œufs, puis cuire les crêpes.", "Faire tomber les épinards à la poêle.", "Garnir avec épinards, fromage et un œuf cuit au plat."], "tags": []},
+    {"id": 21, "nom": "Velouté de potimarron gratiné", "temps_min": 45, "type": "vege", "mois": [1, 9, 10, 11, 12], "ingredients": {"potimarron": 350, "oignon": 0.25, "creme": 20, "pain": 40, "fromage_rape": 30}, "etapes": ["Cuire le potimarron et l'oignon 25 min dans du bouillon.", "Mixer avec la crème et verser dans des bols allant au four.", "Couvrir de pain et de fromage, puis gratiner 5 à 8 min."], "tags": []},
+    {"id": 22, "nom": "Salade d'endives aux noix et gorgonzola", "temps_min": 15, "type": "vege", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"endive": 180, "noix": 20, "gorgonzola": 40, "pomme": 0.5, "pain": 50}, "etapes": ["Émincer les endives et couper la pomme en dés.", "Ajouter les noix et le gorgonzola émietté.", "Assaisonner de vinaigrette à la moutarde et servir avec le pain."], "tags": ["rapide"]},
+    {"id": 23, "nom": "Moules marinières", "temps_min": 30, "type": "poisson", "mois": [7, 8, 9, 10, 11, 12], "ingredients": {"moules": 700, "echalote": 1, "vin_blanc": 70, "beurre": 10, "pain": 60}, "etapes": ["Nettoyer les moules ; jeter celles qui sont cassées ou restent ouvertes quand on les tapote.", "Faire fondre les échalotes au beurre, ajouter le vin et porter à ébullition.", "Cuire les moules à couvert 5 à 7 min en remuant.", "Jeter celles restées fermées, ajouter du persil et servir avec le pain."], "tags": ["rapide"]},
+    {"id": 24, "nom": "Poisson en papillote et petits légumes", "temps_min": 35, "type": "poisson", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"cabillaud": 140, "carotte": 80, "poireau": 80, "citron": 0.25, "creme": 15, "riz": 60}, "etapes": ["Tailler les légumes en fins bâtonnets et les précuire 5 min.", "Les poser sur du papier cuisson avec le poisson, la crème et le citron, puis fermer.", "Cuire 15 à 18 min à 200 °C et servir avec le riz."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Papillotes bien fermées, légumes précuits : 12 à 15 min à 180 °C. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 25, "nom": "Œuf en cocotte de poivron", "temps_min": 45, "type": "oeufs", "mois": [6, 7, 8, 9, 10], "ingredients": {"poivron": 200, "oeuf": 2, "tomate": 80, "fromage_rape": 20, "pain": 50}, "etapes": ["Couper les poivrons en deux, les épépiner et les précuire 20 min à 200 °C.", "Garnir de tomate en dés, casser un œuf dans chaque moitié et ajouter le fromage.", "Remettre au four 12 à 15 min et servir avec le pain."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Demi-poivrons seuls : 10 min à 180 °C. Garnis avec l'œuf : 8 à 10 min à 170 °C. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 26, "nom": "Soupe à l'oignon", "temps_min": 55, "type": "vege", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"oignon": 2, "beurre": 10, "farine": 5, "vin_blanc": 40, "pain": 50, "fromage_rape": 35}, "etapes": ["Faire dorer doucement les oignons émincés au beurre, 25 min.", "Ajouter la farine, puis le vin et 300 ml de bouillon par personne.", "Mijoter 15 min, couvrir de pain et de fromage et gratiner 5 min."], "tags": []},
+    {"id": 27, "nom": "Salade parisienne", "temps_min": 30, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pomme_de_terre": 180, "jambon": 1, "oeuf": 1, "salade": 50, "champignon": 40, "emmental": 30}, "etapes": ["Cuire les pommes de terre et les œufs durs, puis les refroidir.", "Couper le jambon, l'emmental et les champignons.", "Dresser sur la salade avec une vinaigrette à la moutarde."], "tags": ["rapide"]},
+    {"id": 28, "nom": "Coquilles de noix de Saint-Jacques", "temps_min": 40, "type": "poisson", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"saint_jacques": 120, "champignon": 80, "echalote": 0.5, "creme": 40, "vin_blanc": 30, "chapelure": 10, "riz": 60}, "etapes": ["Faire revenir l'échalote et les champignons, verser le vin et réduire.", "Ajouter la crème, puis les Saint-Jacques.", "Répartir en coquilles ou ramequins, couvrir de chapelure et cuire 10 min à 210 °C.", "Servir avec le riz."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Seulement pour gratiner les coquilles garnies : 6 à 8 min à 190 °C. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 29, "nom": "Soupe de pomme et céleri-rave", "temps_min": 40, "type": "vege", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"celeri_rave": 250, "pomme": 0.5, "oignon": 0.25, "creme": 20, "pain": 50}, "etapes": ["Faire revenir l'oignon, ajouter le céleri et la pomme en dés.", "Couvrir de bouillon et cuire 25 min.", "Mixer avec la crème et servir avec le pain."], "tags": []},
+    {"id": 30, "nom": "Piperade", "temps_min": 40, "type": "oeufs", "mois": [6, 7, 8, 9], "ingredients": {"poivron": 180, "tomate": 180, "oignon": 0.5, "oeuf": 2, "pain": 50}, "etapes": ["Faire fondre l'oignon et les poivrons 15 min.", "Ajouter les tomates et cuire encore 15 min.", "Verser les œufs battus, remuer jusqu'à la prise et servir avec le pain."], "tags": []},
+    {"id": 31, "nom": "Poulet façon vol-au-vent", "temps_min": 40, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"croute_feuilletee": 1, "poulet": 120, "champignon": 80, "beurre": 10, "farine": 10, "lait": 100, "creme": 20}, "etapes": ["Faire revenir les champignons et le poulet en dés, jusqu'à cuisson complète.", "Préparer une sauce avec le beurre, la farine et le lait, puis ajouter la crème.", "Réunir le tout et garnir les croûtes réchauffées au four."], "tags": []},
+    {"id": 32, "nom": "Cassolette de fruits de mer", "temps_min": 35, "type": "poisson", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"fruits_de_mer": 180, "poireau": 100, "creme": 40, "vin_blanc": 30, "riz": 60}, "etapes": ["Faire fondre le poireau 10 min.", "Ajouter les fruits de mer et le vin, cuire à cœur en laissant l'eau s'évaporer.", "Lier avec la crème et servir avec le riz."], "tags": []},
+    {"id": 33, "nom": "Pain de poisson à la tomate", "temps_min": 60, "type": "poisson", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"cabillaud": 130, "oeuf": 1, "tomates_concassees": 80, "creme": 30, "chapelure": 10, "salade": 50}, "etapes": ["Cuire le poisson quelques minutes, l'émietter et retirer les arêtes.", "Mélanger avec les œufs, les tomates bien égouttées, la crème et la chapelure.", "Cuire en moule 40 min à 180 °C et servir avec la salade."], "tags": []},
+    {"id": 34, "nom": "Navarin de poulet", "temps_min": 55, "type": "viande", "mois": [3, 4, 5, 6], "ingredients": {"poulet": 130, "carotte": 100, "navet": 80, "petits_pois": 50, "pomme_de_terre": 150, "oignon": 0.25}, "etapes": ["Dorer le poulet et l'oignon, puis ajouter une cuillère de concentré de tomate.", "Ajouter carottes, navets et pommes de terre, mouiller de bouillon et cuire 30 min.", "Ajouter les petits pois 5 min avant la fin."], "tags": []},
+    {"id": 35, "nom": "Pennes gratinées à la tomate", "temps_min": 40, "type": "pates", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pates": 100, "tomates_concassees": 170, "oignon": 0.25, "mozzarella": 50, "fromage_rape": 15}, "etapes": ["Cuire les pennes 2 min de moins qu'indiqué.", "Préparer une sauce avec l'oignon, les tomates et les herbes.", "Mélanger, couvrir de fromage et gratiner 15 min à 200 °C."], "tags": ["airfryer"], "airfryer": "Mode Cuire au four (Bake), directement dans le grand récipient en verre, sans la plaque. Pâtes et sauce déjà chaudes. 10 à 12 min à 180 °C. Si le dessus brunit trop vite, baissez de 10 °C."},
+    {"id": 36, "nom": "Cordon bleu maison", "temps_min": 40, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"poulet": 130, "jambon": 0.5, "emmental": 25, "oeuf": 0.5, "farine": 10, "chapelure": 25, "brocoli": 180}, "etapes": ["Ouvrir les blancs en portefeuille et garnir de jambon et d'emmental.", "Passer dans la farine, l'œuf battu, puis la chapelure.", "Cuire 25 min à 200 °C en retournant à mi-cuisson et vérifier que c'est cuit à cœur.", "Servir avec le brocoli vapeur."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Légèrement huilés : 15 à 18 min à 180 °C, en retournant à mi-cuisson. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 37, "nom": "Blanquette de dinde à l'ancienne", "temps_min": 75, "type": "viande", "mois": [1, 2, 3, 4, 9, 10, 11, 12], "ingredients": {"dinde": 140, "carotte": 100, "champignon": 70, "oignon": 0.25, "farine": 10, "beurre": 10, "creme": 30, "riz": 60}, "etapes": ["Couvrir la dinde, les carottes et l'oignon de bouillon, puis mijoter 45 min.", "Ajouter les champignons 10 min avant la fin.", "Lier un peu de bouillon avec le beurre et la farine, ajouter la crème.", "Réunir le tout et servir avec le riz."], "tags": []},
+    {"id": 38, "nom": "Piémontaise estivale", "temps_min": 35, "type": "viande", "mois": [5, 6, 7, 8, 9], "ingredients": {"pomme_de_terre": 220, "tomate": 100, "jambon": 1, "oeuf": 1, "cornichon": 15, "mayonnaise": 25}, "etapes": ["Cuire les pommes de terre et les œufs durs, puis les refroidir.", "Tout couper en dés.", "Mélanger avec la mayonnaise et garder au frais jusqu'au service."], "tags": []},
+    {"id": 39, "nom": "Carbonade flamande", "temps_min": 180, "type": "viande", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"boeuf_mijoter": 170, "oignon": 1, "biere": 170, "pain_epices": 20, "pomme_de_terre": 250}, "etapes": ["Dorer le bœuf, puis les oignons.", "Ajouter la bière et le pain d'épices tartiné de moutarde.", "Mijoter 2 h 30 à couvert et servir avec les pommes de terre vapeur."], "tags": []},
+    {"id": 40, "nom": "Tarte aux légumes", "temps_min": 60, "type": "vege", "mois": [5, 6, 7, 8, 9, 10], "ingredients": {"pate_brisee": 0.25, "courgette": 120, "tomate": 80, "poivron": 50, "oeuf": 0.75, "creme": 40, "salade": 40}, "etapes": ["Faire revenir les légumes 10 min et les égoutter.", "Les étaler sur la pâte et verser les œufs battus avec la crème.", "Cuire 35 min à 180 °C et servir avec la salade."], "tags": ["airfryer"], "airfryer": "Mode Cuire au four (Bake), directement dans le grand récipient en verre, sans la plaque. Pâte sur papier cuisson, à blanc 8 min à 170 °C, puis garnie : 22 à 27 min à 160 °C, jusqu'à ce que le centre soit pris. Si le dessus brunit trop vite, baissez de 10 °C."},
+    {"id": 41, "nom": "Choucroute", "temps_min": 60, "type": "viande", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"choucroute": 250, "saucisse_fumee": 1, "petit_sale": 80, "pomme_de_terre": 180, "vin_blanc": 50}, "etapes": ["Pocher le petit salé 30 min dans l'eau, puis l'égoutter.", "Réchauffer la choucroute avec le vin, le petit salé et les saucisses, 30 min à couvert.", "Servir avec les pommes de terre vapeur."], "tags": []},
+    {"id": 42, "nom": "Tartiflette", "temps_min": 65, "type": "viande", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"pomme_de_terre": 280, "lardons": 50, "oignon": 0.5, "creme": 20, "reblochon": 90, "salade": 40}, "etapes": ["Cuire les pommes de terre et les couper en rondelles.", "Faire revenir les oignons et les lardons.", "Monter en couches avec la crème, poser le reblochon et cuire 25 min à 200 °C.", "Servir avec la salade."], "tags": ["airfryer"], "airfryer": "Mode Cuire au four (Bake), directement dans le grand récipient en verre, sans la plaque. Pommes de terre déjà cuites. 18 à 20 min à 180 °C. Si le dessus brunit trop vite, baissez de 10 °C."},
+    {"id": 43, "nom": "Lapin aux pruneaux", "temps_min": 80, "type": "viande", "mois": [1, 2, 3, 4, 9, 10, 11, 12], "ingredients": {"lapin": 250, "pruneau": 40, "oignon": 0.5, "vin_blanc": 80, "carotte": 80, "pomme_de_terre": 200}, "etapes": ["Dorer le lapin, puis l'oignon et les carottes.", "Ajouter le vin, un peu d'eau, le thym et le laurier, puis mijoter 45 min.", "Ajouter les pruneaux 15 min avant la fin et servir avec les pommes de terre."], "tags": []},
+    {"id": 44, "nom": "Bouillabaisse", "temps_min": 75, "type": "poisson", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"poisson_soupe": 200, "crevette": 40, "fenouil": 70, "tomate": 120, "oignon": 0.25, "pomme_de_terre": 150, "pain": 40}, "etapes": ["Faire revenir l'oignon, le fenouil et de l'ail, puis ajouter les tomates.", "Couvrir d'eau, ajouter les pommes de terre et cuire 25 min.", "Pocher le poisson 8 à 10 min, puis réchauffer les crevettes.", "Servir avec le pain grillé."], "tags": []},
+    {"id": 45, "nom": "Parmentier de canard au potimarron", "temps_min": 60, "type": "viande", "mois": [1, 9, 10, 11, 12], "ingredients": {"canard_confit": 0.5, "potimarron": 250, "pomme_de_terre": 120, "echalote": 0.5, "chapelure": 10}, "etapes": ["Cuire le potimarron et les pommes de terre, puis les écraser.", "Réchauffer le canard, l'effilocher et le mélanger à l'échalote revenue.", "Superposer viande et purée, ajouter la chapelure et gratiner 20 min à 200 °C."], "tags": ["airfryer"], "airfryer": "Mode Cuire au four (Bake), directement dans le grand récipient en verre, sans la plaque. Garniture et purée déjà chaudes. 12 à 15 min à 190 °C pour gratiner. Si le dessus brunit trop vite, baissez de 10 °C."},
+    {"id": 46, "nom": "Cassoulet rapide", "temps_min": 90, "type": "viande", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"haricots_blancs": 220, "saucisse": 1, "canard_confit": 0.5, "tomates_concassees": 80, "carotte": 50, "oignon": 0.25, "chapelure": 10}, "etapes": ["Dorer les saucisses, puis l'oignon et la carotte.", "Ajouter les tomates, les haricots et un peu de bouillon.", "Ajouter les saucisses et le canard, couvrir de chapelure et cuire 1 h à 160 °C."], "tags": []},
+    {"id": 47, "nom": "Coq au vin (version cuisses de poulet)", "temps_min": 100, "type": "viande", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"cuisse_poulet": 1, "lardons": 30, "champignon": 70, "carotte": 60, "oignon": 0.5, "vin_rouge": 150, "farine": 5, "pomme_de_terre": 200}, "etapes": ["Dorer les lardons et le poulet, puis les légumes.", "Ajouter la farine, le vin, le thym et le laurier.", "Mijoter 1 h 15 à couvert et servir avec les pommes de terre."], "tags": []},
+    {"id": 48, "nom": "Salade César", "temps_min": 25, "type": "viande", "mois": [4, 5, 6, 7, 8, 9, 10], "ingredients": {"salade": 100, "poulet": 120, "pain": 40, "parmesan": 15, "mayonnaise": 20, "citron": 0.25}, "etapes": ["Cuire le poulet à la poêle jusqu'à cœur, puis le trancher.", "Faire dorer le pain en dés avec de l'ail.", "Détendre la mayonnaise avec citron, moutarde et parmesan, puis mélanger."], "tags": ["rapide", "airfryer"], "airfryer": "Mode Air Fry. Blancs de poulet entiers : 16 à 20 min à 180 °C. Croûtons : 4 à 5 min à 180 °C. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 49, "nom": "Clafoutis courgette et mozzarella", "temps_min": 55, "type": "vege", "mois": [5, 6, 7, 8, 9], "ingredients": {"courgette": 200, "mozzarella": 50, "oeuf": 1.5, "farine": 25, "lait": 100, "salade": 40}, "etapes": ["Faire revenir les courgettes en rondelles et bien les égoutter.", "Battre les œufs, la farine et le lait.", "Verser sur les courgettes et la mozzarella, puis cuire 35 min à 180 °C.", "Servir avec la salade."], "tags": ["airfryer"], "airfryer": "Mode Cuire au four (Bake), directement dans le grand récipient en verre, sans la plaque. Récipient huilé. 25 à 30 min à 160 °C, jusqu'à ce que le centre soit pris. Si le dessus brunit trop vite, baissez de 10 °C."},
+    {"id": 50, "nom": "Petit salé aux lentilles", "temps_min": 100, "type": "viande", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"petit_sale": 150, "lentilles_vertes": 70, "saucisse_fumee": 0.5, "carotte": 80, "oignon": 0.25}, "etapes": ["Dessaler la viande selon l'emballage, puis la cuire 1 h dans l'eau frémissante.", "Ajouter lentilles, carottes, oignon, thym et laurier.", "Cuire 30 min, avec les saucisses sur la fin."], "tags": []},
+    {"id": 51, "nom": "Gigot d'agneau miel et thym", "temps_min": 90, "type": "viande", "mois": [3, 4, 5, 6, 9, 10, 11, 12], "ingredients": {"gigot": 280, "miel": 10, "pomme_de_terre": 250, "carotte": 80}, "etapes": ["Badigeonner le gigot de miel, d'huile, de thym et d'ail.", "L'entourer des légumes et enfourner à 180 °C.", "Compter environ 25 min par 500 g pour une viande rosée, davantage pour bien cuit.", "Laisser reposer 15 min avant de trancher."], "tags": []},
+    {"id": 52, "nom": "Salade de lentilles corail", "temps_min": 25, "type": "vege", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"lentilles_corail": 80, "carotte": 60, "feta": 40, "citron": 0.25, "persil_frais": 5}, "etapes": ["Cuire les lentilles 8 à 10 min : elles doivent rester fermes. Rincer à l'eau froide.", "Ajouter la carotte râpée, la feta et le persil.", "Assaisonner de citron, d'huile et de cumin."], "tags": ["rapide"]},
+    {"id": 53, "nom": "Salade champignons et figues", "temps_min": 20, "type": "vege", "mois": [8, 9, 10], "ingredients": {"champignon": 120, "figue": 2, "salade": 60, "chevre": 40, "noix": 15, "pain": 50}, "etapes": ["Dorer les champignons à la poêle.", "Dresser la salade, les figues en quartiers, le chèvre et les noix.", "Ajouter les champignons tièdes et la vinaigrette, servir avec le pain."], "tags": ["rapide"]},
+    {"id": 54, "nom": "Salade niçoise", "temps_min": 25, "type": "poisson", "mois": [6, 7, 8, 9], "ingredients": {"tomate": 150, "thon": 70, "oeuf": 1, "haricots_verts": 80, "poivron": 40, "olives": 15, "salade": 40}, "etapes": ["Cuire les œufs durs et les haricots verts, puis les refroidir.", "Couper les légumes.", "Dresser avec le thon et les olives, assaisonner d'huile d'olive et de vinaigre."], "tags": ["rapide"]},
+    {"id": 55, "nom": "Salade de riz à la grecque", "temps_min": 25, "type": "vege", "mois": [5, 6, 7, 8, 9], "ingredients": {"riz": 65, "concombre": 100, "tomate": 100, "feta": 50, "olives": 15, "citron": 0.25}, "etapes": ["Cuire le riz, le refroidir vite et le garder au frais.", "Couper le concombre, les tomates et la feta.", "Mélanger avec les olives, le citron et l'huile d'olive."], "tags": ["rapide"]},
+    {"id": 56, "nom": "Rouleaux de printemps", "temps_min": 40, "type": "poisson", "mois": [4, 5, 6, 7, 8, 9], "ingredients": {"galette_riz": 3, "vermicelle_riz": 30, "crevette": 70, "carotte": 50, "concombre": 50, "salade": 30, "menthe": 5}, "etapes": ["Cuire les vermicelles et tailler les légumes en bâtonnets.", "Humidifier une galette, garnir et rouler en serrant.", "Servir aussitôt avec une sauce soja citronnée."], "tags": []},
+    {"id": 57, "nom": "Taboulé libanais", "temps_min": 30, "type": "vege", "mois": [5, 6, 7, 8, 9], "ingredients": {"boulgour": 40, "persil_frais": 40, "menthe": 10, "tomate": 130, "oignon": 0.25, "citron": 0.5, "pois_chiches": 80}, "etapes": ["Cuire le boulgour et le refroidir.", "Ciseler les herbes, couper les tomates et l'oignon très finement.", "Mélanger avec les pois chiches, le citron et l'huile d'olive."], "tags": ["rapide"]},
+    {"id": 58, "nom": "Salade de boulgour", "temps_min": 25, "type": "vege", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"boulgour": 70, "concombre": 80, "poivron": 50, "feta": 40, "citron": 0.25}, "etapes": ["Cuire le boulgour et le refroidir.", "Ajouter les légumes en dés et la feta.", "Assaisonner de citron, d'huile d'olive et de cumin."], "tags": ["rapide"]},
+    {"id": 59, "nom": "Falafels et sauce yaourt", "temps_min": 40, "type": "vege", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pois_chiches": 150, "oignon": 0.25, "farine": 20, "coriandre": 8, "yaourt": 60, "salade": 50, "pain": 50}, "etapes": ["Bien sécher les pois chiches, puis les mixer grossièrement avec oignon, coriandre, cumin et farine.", "Former des galettes et les réserver 15 min au frais.", "Dorer 4 min par face à la poêle.", "Servir avec la salade, le pain et le yaourt à l'ail."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Galettes huilées : 12 à 15 min à 190 °C, en retournant à mi-cuisson. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 60, "nom": "Club sandwich", "temps_min": 25, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pain_mie": 3, "poulet": 80, "oeuf": 1, "tomate": 60, "salade": 20, "mayonnaise": 15}, "etapes": ["Cuire le poulet à cœur et l'œuf dur, puis les trancher.", "Toaster le pain et le tartiner de mayonnaise.", "Monter en trois étages et couper en triangles."], "tags": ["rapide", "airfryer"], "airfryer": "Mode Air Fry. Blancs de poulet entiers : 16 à 20 min à 180 °C. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 61, "nom": "Coquillettes au pesto", "temps_min": 15, "type": "pates", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pates": 100, "pesto": 30, "tomate": 80, "parmesan": 10}, "etapes": ["Cuire les coquillettes et garder un peu d'eau de cuisson.", "Mélanger hors du feu avec le pesto et un filet d'eau.", "Ajouter les tomates et le parmesan."], "tags": ["rapide"]},
+    {"id": 62, "nom": "Salade de pâtes", "temps_min": 25, "type": "pates", "mois": [5, 6, 7, 8, 9], "ingredients": {"pates": 80, "tomate": 100, "mozzarella": 50, "olives": 15, "jambon": 1}, "etapes": ["Cuire les pâtes et les refroidir.", "Ajouter tomates, mozzarella, olives et jambon.", "Assaisonner d'huile d'olive et d'herbes."], "tags": ["rapide"]},
+    {"id": 63, "nom": "Pâtes à la saucisse", "temps_min": 30, "type": "pates", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pates": 100, "saucisse": 1, "tomates_concassees": 130, "oignon": 0.25, "parmesan": 10}, "etapes": ["Retirer la peau des saucisses, émietter la chair et bien la dorer avec l'oignon.", "Ajouter les tomates et mijoter 15 min.", "Mélanger aux pâtes et servir avec le parmesan."], "tags": ["rapide"]},
+    {"id": 64, "nom": "Penne arrabiata", "temps_min": 25, "type": "pates", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pates": 110, "tomates_concassees": 170, "parmesan": 10}, "etapes": ["Faire chauffer doucement l'ail et le piment dans l'huile.", "Ajouter les tomates et mijoter 15 min.", "Mélanger aux penne et ajouter le parmesan."], "tags": ["rapide"]},
+    {"id": 65, "nom": "Cacio e pepe", "temps_min": 20, "type": "pates", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pates": 110, "parmesan": 45}, "etapes": ["Cuire les pâtes dans peu d'eau et garder une louche de cuisson.", "Toaster beaucoup de poivre à sec.", "Délayer le fromage râpé avec de l'eau tiédie, puis mélanger aux pâtes hors du feu.", "Le pecorino remplace le parmesan si vous en trouvez."], "tags": ["rapide"]},
+    {"id": 66, "nom": "Linguine aglio olio e peperoncino", "temps_min": 15, "type": "pates", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pates": 110, "persil_frais": 5, "parmesan": 10}, "etapes": ["Faire blondir l'ail émincé à feu doux avec le piment, sans le brûler.", "Ajouter les pâtes et un peu d'eau de cuisson.", "Finir avec le persil et le parmesan."], "tags": ["rapide"]},
+    {"id": 67, "nom": "Pâtes carbonara", "temps_min": 20, "type": "pates", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pates": 110, "lardons": 60, "oeuf": 1.25, "parmesan": 25}, "etapes": ["Dorer les lardons.", "Battre les œufs avec le parmesan et du poivre.", "Mélanger hors du feu avec les pâtes chaudes et un peu d'eau de cuisson, sans laisser coaguler."], "tags": ["rapide"]},
+    {"id": 68, "nom": "Conchiglioni courgettes et feta", "temps_min": 55, "type": "pates", "mois": [5, 6, 7, 8, 9], "ingredients": {"pates": 90, "courgette": 150, "feta": 50, "ricotta": 50, "tomates_concassees": 120}, "etapes": ["Précuire les conchiglioni.", "Faire revenir les courgettes râpées, puis mélanger avec la feta et la ricotta.", "Garnir les pâtes, les poser sur les tomates et cuire 25 min à 190 °C."], "tags": ["airfryer"], "airfryer": "Mode Cuire au four (Bake), directement dans le grand récipient en verre, sans la plaque. Pâtes précuites et garnies, posées dans la sauce. 18 à 20 min à 170 °C. Si le dessus brunit trop vite, baissez de 10 °C."},
+    {"id": 69, "nom": "Ravioles épinards ricotta", "temps_min": 60, "type": "pates", "mois": [3, 4, 5, 9, 10, 11], "ingredients": {"pates_fraiches": 100, "epinards": 120, "ricotta": 80, "parmesan": 15, "beurre": 10}, "etapes": ["Faire tomber les épinards, les presser et les hacher.", "Mélanger avec la ricotta, le parmesan et la muscade.", "Garnir la pâte, replier, souder à l'eau et découper.", "Pocher 3 à 4 min et servir avec le beurre fondu."], "tags": []},
+    {"id": 70, "nom": "Soupe de lentilles corail", "temps_min": 30, "type": "vege", "mois": [1, 2, 3, 4, 9, 10, 11, 12], "ingredients": {"lentilles_corail": 70, "carotte": 100, "oignon": 0.25, "lait_coco": 50, "pain": 50}, "etapes": ["Faire revenir l'oignon et la carotte avec du cumin.", "Ajouter les lentilles et 350 ml d'eau par personne, cuire 20 min.", "Mixer avec le lait de coco et servir avec le pain."], "tags": ["rapide"]},
+    {"id": 71, "nom": "Salade butternut, chou kale et mandarine", "temps_min": 40, "type": "vege", "mois": [1, 10, 11, 12], "ingredients": {"butternut": 220, "chou_kale": 60, "mandarine": 1, "noix": 15, "feta": 30, "quinoa": 40}, "etapes": ["Rôtir le butternut en dés 25 min à 200 °C.", "Cuire le quinoa et masser le kale avec de l'huile et du sel.", "Mélanger avec la mandarine, les noix et la feta."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Butternut en dés, huilé : 15 à 18 min à 190 °C en secouant. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 72, "nom": "Salade betterave et chèvre", "temps_min": 15, "type": "vege", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"betterave": 180, "chevre": 50, "salade": 50, "noix": 15, "pain": 60}, "etapes": ["Couper les betteraves en dés.", "Dresser sur la salade avec le chèvre et les noix.", "Assaisonner et servir avec le pain."], "tags": ["rapide"]},
+    {"id": 73, "nom": "Tacos de salade", "temps_min": 25, "type": "viande", "mois": [4, 5, 6, 7, 8, 9, 10], "ingredients": {"salade": 80, "boeuf_hache": 110, "haricots_rouges": 70, "tomate": 80, "avocat": 0.5}, "etapes": ["Bien cuire le bœuf avec cumin et paprika, puis ajouter les haricots.", "Choisir de grandes feuilles de salade.", "Garnir de viande, de tomates et d'avocat."], "tags": ["rapide"]},
+    {"id": 74, "nom": "Couscous de chou-fleur", "temps_min": 30, "type": "vege", "mois": [1, 2, 3, 4, 5, 9, 10, 11, 12], "ingredients": {"chou_fleur": 280, "pois_chiches": 120, "carotte": 80, "oignon": 0.25, "coriandre": 5}, "etapes": ["Mixer le chou-fleur cru en grains.", "Faire revenir l'oignon, les carottes et les pois chiches avec du cumin.", "Ajouter le chou-fleur, cuire 6 min et finir avec la coriandre."], "tags": ["rapide"]},
+    {"id": 75, "nom": "Tortilla aux restes", "temps_min": 35, "type": "oeufs", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pomme_de_terre": 180, "oeuf": 2, "oignon": 0.25, "salade": 50}, "etapes": ["Faire dorer les pommes de terre et l'oignon 20 min.", "Ajouter les restes de légumes ou de viande du frigo.", "Verser les œufs battus, cuire à feu doux et retourner.", "Servir avec la salade."], "tags": []},
+    {"id": 76, "nom": "Pizza sur pâte de pomme de terre", "temps_min": 60, "type": "vege", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pomme_de_terre": 250, "farine": 40, "oeuf": 0.5, "tomates_concassees": 80, "mozzarella": 60, "olives": 10}, "etapes": ["Râper les pommes de terre et bien les presser, puis mélanger avec l'œuf et la farine.", "Étaler finement et précuire 25 min à 210 °C.", "Garnir et remettre au four 12 min."], "tags": []},
+    {"id": 77, "nom": "Risotto de quinoa vert", "temps_min": 35, "type": "vege", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"quinoa": 70, "epinards": 80, "petits_pois": 60, "oignon": 0.25, "parmesan": 20, "creme": 15}, "etapes": ["Rincer le quinoa, le faire revenir avec l'oignon et cuire 15 min dans du bouillon.", "Mixer les épinards tombés avec la crème.", "Mélanger avec les petits pois cuits et le parmesan."], "tags": []},
+    {"id": 78, "nom": "Chakchouka", "temps_min": 35, "type": "oeufs", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"oeuf": 2, "poivron": 120, "tomates_concassees": 180, "oignon": 0.5, "pain": 60}, "etapes": ["Faire fondre l'oignon et le poivron avec cumin et paprika.", "Ajouter les tomates et mijoter 15 min.", "Creuser des puits, y casser les œufs et cuire 6 à 8 min à couvert.", "Servir avec le pain."], "tags": []},
+    {"id": 79, "nom": "Fish and chips au four", "temps_min": 50, "type": "poisson", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"cabillaud": 140, "pomme_de_terre": 280, "farine": 15, "oeuf": 0.5, "chapelure": 25, "citron": 0.25}, "etapes": ["Enfourner les frites huilées 35 min à 210 °C.", "Passer le poisson dans la farine, l'œuf et la chapelure.", "L'ajouter au four les 15 dernières minutes et servir avec le citron."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Frites huilées : 20 à 25 min à 190 °C en secouant. Poisson pané ensuite : 10 à 12 min à 190 °C. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 80, "nom": "Goujonnettes de maigre", "temps_min": 30, "type": "poisson", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"maigre": 140, "farine": 15, "oeuf": 0.5, "chapelure": 25, "citron": 0.25, "haricots_verts": 150}, "etapes": ["Couper le poisson en lanières et retirer les arêtes.", "Passer dans la farine, l'œuf et la chapelure.", "Dorer 3 min par face et servir avec les haricots verts et le citron."], "tags": ["rapide", "airfryer"], "airfryer": "Mode Air Fry. Légèrement huilées : 8 à 10 min à 190 °C, en retournant à mi-cuisson. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 81, "nom": "Arepas garnies", "temps_min": 40, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"farine_mais": 80, "poulet": 90, "avocat": 0.5, "fromage_rape": 20}, "etapes": ["Mélanger la farine avec environ 110 ml d'eau tiède salée par personne et reposer 5 min.", "Former des galettes et les cuire 7 min par face.", "Les ouvrir et garnir de poulet bien cuit effiloché, d'avocat et de fromage."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Galettes huilées : 14 à 16 min à 190 °C, en retournant à mi-cuisson. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 82, "nom": "Nuggets de poulet maison", "temps_min": 35, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"poulet": 130, "farine": 15, "oeuf": 0.5, "chapelure": 30, "carotte": 150}, "etapes": ["Couper le poulet en morceaux.", "Passer dans la farine, l'œuf et la chapelure.", "Cuire 18 à 20 min à 200 °C, jusqu'à cuisson complète.", "Servir avec les carottes."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Légèrement huilés : 10 à 13 min à 190 °C, en retournant à mi-cuisson. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 83, "nom": "Bouillon de gambas", "temps_min": 35, "type": "poisson", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"gambas": 150, "vermicelle_riz": 50, "carotte": 50, "champignon": 50, "gingembre": 5, "coriandre": 5}, "etapes": ["Décortiquer les gambas et faire revenir les têtes et carapaces avec le gingembre.", "Couvrir d'eau, cuire 15 min et filtrer.", "Cuire les légumes puis les gambas 3 min dans le bouillon.", "Verser sur les vermicelles et ajouter la coriandre."], "tags": []},
+    {"id": 84, "nom": "Raie à la grenobloise", "temps_min": 35, "type": "poisson", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"raie": 250, "beurre": 20, "capres": 10, "citron": 0.5, "pain": 20, "pomme_de_terre": 200}, "etapes": ["Pocher la raie 12 à 15 min dans l'eau frémissante vinaigrée, puis retirer la peau.", "Dorer des dés de pain au beurre, ajouter câpres et citron en dés.", "Napper la raie et servir avec les pommes de terre vapeur."], "tags": []},
+    {"id": 85, "nom": "Œufs cocotte", "temps_min": 25, "type": "oeufs", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"oeuf": 2, "creme": 30, "champignon": 70, "pain": 60}, "etapes": ["Dorer les champignons et les répartir dans des ramequins avec la crème.", "Casser les œufs dessus.", "Cuire 12 min au bain-marie à 180 °C et servir avec le pain."], "tags": ["rapide", "airfryer"], "airfryer": "Mode Air Fry. Ramequins sans bain-marie : 7 à 9 min à 170 °C. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 86, "nom": "Œufs en meurette", "temps_min": 50, "type": "oeufs", "mois": [1, 2, 3, 10, 11, 12], "ingredients": {"oeuf": 2, "vin_rouge": 150, "lardons": 40, "oignon": 0.5, "champignon": 60, "farine": 5, "beurre": 5, "pain": 50}, "etapes": ["Dorer lardons, oignon et champignons.", "Ajouter le vin, réduire de moitié et lier avec le beurre et la farine.", "Pocher les œufs 3 min et servir avec la sauce et le pain grillé."], "tags": []},
+    {"id": 87, "nom": "Steak à cheval", "temps_min": 40, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"steak_hache": 1, "oeuf": 1, "pomme_de_terre": 250, "salade": 40}, "etapes": ["Rôtir les pommes de terre 30 min à 210 °C.", "Cuire les steaks à cœur et les œufs au plat.", "Poser l'œuf sur le steak et servir avec la salade."], "tags": ["airfryer"], "airfryer": "Mode Air Fry. Pommes de terre en dés : 20 min à 190 °C en secouant. Steaks hachés : 10 à 12 min à 190 °C. Œufs à la poêle. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 88, "nom": "Brouillade à la truite fumée", "temps_min": 15, "type": "oeufs", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"oeuf": 2.5, "truite_fumee": 50, "creme": 15, "beurre": 5, "pain": 60}, "etapes": ["Cuire les œufs battus au beurre à feu très doux en remuant.", "Arrêter la cuisson avec la crème.", "Ajouter la truite et servir avec le pain grillé."], "tags": ["rapide"]},
+    {"id": 89, "nom": "Salade épinards, noix et framboises", "temps_min": 15, "type": "vege", "mois": [5, 6, 7, 8, 9], "ingredients": {"epinards": 80, "noix": 20, "framboise": 50, "chevre": 50, "pain": 60}, "etapes": ["Laver et essorer les jeunes pousses d'épinards.", "Ajouter les noix, le chèvre et les framboises.", "Assaisonner au dernier moment et servir avec le pain."], "tags": ["rapide"]},
+    {"id": 90, "nom": "Pilons de poulet au paprika et pommes de terre", "temps_min": 45, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pilon_poulet": 2, "pomme_de_terre": 250}, "etapes": ["Couper les pommes de terre en quartiers, sans les éplucher.", "Enrober le tout d'huile, de paprika, d'ail et de sel.", "Cuire les pilons et les pommes de terre, puis servir."], "tags": ["airfryer", "flemme"], "airfryer": "Mode Air Fry. Pommes de terre seules : 10 min à 190 °C. Ajouter les pilons : 22 à 25 min à 190 °C en retournant, 74 °C à cœur. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 91, "nom": "Gnocchis croustillants, tomates cerises et mozzarella", "temps_min": 25, "type": "pates", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"gnocchi": 180, "tomate_cerise": 120, "mozzarella": 50}, "etapes": ["Mélanger les gnocchis crus et les tomates avec de l'huile et des herbes.", "Cuire jusqu'à ce que les gnocchis soient dorés.", "Ajouter la mozzarella en morceaux sur la fin."], "tags": ["rapide", "airfryer", "flemme"], "airfryer": "Mode Air Fry. Gnocchis et tomates : 13 à 15 min à 190 °C en secouant. Mozzarella les 2 dernières minutes."},
+    {"id": 92, "nom": "Feta rôtie aux légumes", "temps_min": 35, "type": "vege", "mois": [5, 6, 7, 8, 9, 10], "ingredients": {"feta": 60, "courgette": 150, "poivron": 100, "tomate_cerise": 100, "pain": 60}, "etapes": ["Couper les légumes en morceaux et les huiler.", "Les mettre dans un plat avec la feta entière au milieu et des herbes.", "Rôtir, puis écraser la feta sur les légumes et servir avec le pain."], "tags": ["airfryer", "flemme"], "airfryer": "Mode Cuire au four (Bake), directement dans le grand récipient en verre, sans la plaque. 22 à 25 min à 190 °C, en remuant les légumes une fois."},
+    {"id": 93, "nom": "Croque-monsieur", "temps_min": 15, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"pain_mie": 4, "jambon": 1, "emmental": 50, "creme": 15, "salade": 40}, "etapes": ["Tartiner le pain de crème.", "Garnir de jambon et d'emmental, puis refermer.", "Cuire et servir avec la salade."], "tags": ["rapide", "airfryer", "flemme"], "airfryer": "Mode Air Fry. 7 à 9 min à 180 °C, en retournant à mi-cuisson. Fixer le pain avec un cure-dent, à retirer avant de servir. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 94, "nom": "Quesadillas fromage et haricots rouges", "temps_min": 20, "type": "vege", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"tortillas": 2, "haricots_rouges": 100, "fromage_rape": 50, "tomate_cerise": 60}, "etapes": ["Écraser grossièrement les haricots avec cumin et paprika.", "Garnir la moitié de chaque tortilla de haricots et de fromage, puis plier.", "Cuire et servir avec les tomates."], "tags": ["rapide", "airfryer", "flemme"], "airfryer": "Mode Air Fry. 6 à 8 min à 180 °C, en retournant à mi-cuisson. Fixer les tortillas avec un cure-dent, à retirer avant de servir. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 95, "nom": "Boulettes de bœuf et courgettes", "temps_min": 30, "type": "viande", "mois": [5, 6, 7, 8, 9, 10], "ingredients": {"boeuf_hache": 120, "oeuf": 0.25, "chapelure": 10, "courgette": 200}, "etapes": ["Mélanger le bœuf, l'œuf, la chapelure, du cumin et de l'ail.", "Former des petites boulettes et couper les courgettes en rondelles épaisses.", "Huiler les courgettes et tout cuire à cœur."], "tags": ["rapide", "airfryer", "flemme"], "airfryer": "Mode Air Fry. Courgettes : 10 min à 190 °C. Boulettes : 10 à 12 min à 190 °C en secouant, sans partie rosée à cœur. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 96, "nom": "Camembert rôti et pommes de terre", "temps_min": 40, "type": "vege", "mois": [1, 2, 3, 4, 9, 10, 11, 12], "ingredients": {"camembert": 0.5, "pomme_de_terre": 250, "salade": 50}, "etapes": ["Couper les pommes de terre en quartiers et les huiler.", "Retirer la boîte et le papier du camembert, le poser dans un petit plat et l'entailler.", "Rôtir les deux et servir avec la salade."], "tags": ["airfryer", "flemme"], "airfryer": "Mode Air Fry. Pommes de terre : 20 à 25 min à 190 °C en secouant. Camembert dans le petit récipient, sans boîte ni papier : 8 à 10 min à 170 °C."},
+    {"id": 97, "nom": "Patates douces farcies aux pois chiches", "temps_min": 45, "type": "vege", "mois": [1, 2, 3, 4, 9, 10, 11, 12], "ingredients": {"patate_douce": 280, "pois_chiches": 100, "yaourt": 50, "coriandre": 5}, "etapes": ["Couper les patates douces en deux et les huiler.", "Assaisonner les pois chiches de cumin et de paprika.", "Rôtir, garnir les patates douces, puis ajouter le yaourt et la coriandre."], "tags": ["airfryer", "flemme"], "airfryer": "Mode Air Fry. Demi-patates douces : 25 à 30 min à 190 °C. Pois chiches bien séchés : 10 min à 190 °C en secouant. Une seule couche, en plusieurs fournées si besoin."},
+    {"id": 98, "nom": "Saumon au miel et à la sauce soja", "temps_min": 20, "type": "poisson", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"saumon": 130, "miel": 8, "riz": 65, "brocoli": 150}, "etapes": ["Mélanger le miel et un peu de sauce soja, puis en napper le saumon.", "Lancer le riz et le brocoli à la vapeur.", "Cuire le saumon et servir avec le reste de sauce chauffé."], "tags": ["rapide", "airfryer", "flemme"], "airfryer": "Mode Air Fry. 8 à 10 min à 180 °C. Baisser à 170 °C si le miel brunit trop vite."},
+    {"id": 99, "nom": "Saucisses et légumes rôtis", "temps_min": 40, "type": "viande", "mois": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "ingredients": {"saucisse": 1, "carotte": 120, "pomme_de_terre": 180, "oignon": 0.5}, "etapes": ["Couper les légumes en petits morceaux et les huiler avec des herbes.", "Commencer la cuisson des légumes.", "Ajouter les saucisses et cuire à cœur."], "tags": ["airfryer", "flemme"], "airfryer": "Mode Air Fry. Légumes seuls : 15 min à 190 °C. Ajouter les saucisses : 14 à 16 min à 180 °C, en retournant. Une seule couche, en plusieurs fournées si besoin."}
+  ]
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),I=D.ingredients,R=D.recettes,byId=new Map(R.map(r=>[r.id,r]));
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CLE='menus-semaine-v1',TYPES={vege:'Végétarien',viande:'Viande',poisson:'Poisson',pates:'Pâtes',oeufs:'Œufs'};
+const RAY=['Fruits et légumes','Boucherie','Poissonnerie','Frais','Boulangerie','Épicerie','Surgelés'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const jour=(s,n=0)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d+n)};
+const f=(d,o)=>d.toLocaleDateString('fr-FR',o),cap=s=>s[0].toUpperCase()+s.slice(1);
+const duree=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
+const rapide=r=>r.tags.includes('rapide'),air=r=>r.tags.includes('airfryer');
+const tags=r=>(rapide(r)?' <span class="rap">Rapide</span>':'')+(air(r)?' <span class="air">Air fryer</span>':'')+(r.tags.includes('flemme')?' <span class="fle">Flemme</span>':'');
+let S={debut:iso(new Date()),pers:4,maxSem:45,maxWe:180,jours:[],histo:{},coches:{},libres:[]},avant=null,filtre=new Set(),timer;
+try{const x=JSON.parse(localStorage.getItem(CLE));if(x&&Array.isArray(x.jours)&&x.jours.every(j=>j.vide||byId.has(j.id)))S={...S,...x}}catch(e){}
+const sauver=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
+
+/* Tirage. Un soir vidé vaut {vide:true} et reste vide aux tirages suivants */
+const plein=j=>j&&!j.vide,VIDE=()=>({vide:true,garde:false});
+const frais=r=>Object.keys(r.ingredients).filter(k=>I[k].rayon==='Fruits et légumes'&&k!=='oignon');
+function choisir(n,exclus,parmi=R){
+  const d=jour(S.debut,n),we=d.getDay()%6===0,max=we?S.maxWe:S.maxSem,mois=d.getMonth()+1;
+  const pris=new Set(S.jours.filter((j,i)=>plein(j)&&i!==n).map(j=>j.id));if(exclus)pris.add(exclus);
+  const recent=r=>S.histo[r.id]&&(d-jour(S.histo[r.id]))/864e5<21;
+  const tests=[r=>r.temps_min<=max,r=>r.mois.includes(mois),r=>!recent(r)];
+  let c=[];
+  for(let k=3;k>=0&&!c.length;k--)c=parmi.filter(r=>!pris.has(r.id)&&tests.slice(0,k).every(t=>t(r)));
+  const autres=S.jours.filter((j,i)=>plein(j)&&i!==n).map(j=>byId.get(j.id)),stock=new Set(autres.flatMap(frais));
+  const voisins=[S.jours[n-1],S.jours[n+1]].filter(plein).map(j=>byId.get(j.id).type);
+  const note=r=>(frais(r).some(k=>stock.has(k))?1:0)-(voisins.includes(r.type)?3:0)-autres.filter(a=>a.type===r.type).length+Math.random()*3;
+  return c.map(r=>[note(r),r.id]).sort((a,b)=>b[0]-a[0])[0][1];
+}
+function tirer(){
+  const vieux=S.jours.every(j=>j.vide)?[]:S.jours;S.jours=Array.from({length:7},(_,i)=>vieux[i]&&(vieux[i].garde||vieux[i].vide)?vieux[i]:null);
+  for(let i=0;i<7;i++)if(!S.jours[i])S.jours[i]={id:choisir(i,vieux[i]&&vieux[i].id),garde:false};
+}
+
+/* Quantités */
+const qte=(k,q)=>{const u=I[k].unite;q=u==='piece'?Math.ceil(q-1e-9):q<20?Math.ceil(q-1e-9):Math.ceil(q/10-1e-9)*10;
+  if(u==='piece')return[q,String(q)];
+  return[q,q>=1000?(q/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+(u==='g'?' kg':' l'):q+' '+u]};
+const FR={.25:'¼',.5:'½',.75:'¾'};
+const qrec=(k,q)=>{if(I[k].unite!=='piece')return qte(k,q)[1];const e=Math.floor(q+1e-9),r=Math.round((q-e)*4)/4;return r===1?String(e+1):(e||!r?e:'')+(r?(e?' ':'')+FR[r]:'')};
+function courses(){const t={};for(const j of S.jours.filter(plein))for(const [k,q] of Object.entries(byId.get(j.id).ingredients))t[k]=(t[k]||0)+q*S.pers;
+  return RAY.map(r=>[r,Object.keys(t).filter(k=>I[k].rayon===r).sort((a,b)=>I[a].nom.localeCompare(I[b].nom,'fr')).map(k=>{const [n,txt]=qte(k,t[k]);return{k,n,txt,nom:I[k].nom,ok:(S.coches[k]||0)>=n}})]).filter(x=>x[1].length)}
+
+/* Affichage */
+const DES={
+ vege:'<path d="M22 42 37 21c4-4 9 0 6 5L27 46c-4 3-8 0-5-4z" fill="#f47b20"/><path d="M40 22c-1-6 1-9 4-11 1 3 1 5 0 8 3-2 6-2 8-1-2 4-6 6-10 6z" fill="#3f9b3a"/>',
+ viande:'<ellipse cx="27" cy="28" rx="13" ry="11" transform="rotate(35 27 28)" fill="#b5532a"/><path d="M20 23c2-4 6-6 10-5" stroke="#e08a55" stroke-width="3" fill="none" stroke-linecap="round"/><path d="m36 37 7 7" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="m36 37 7 7" stroke="#f0d9b5" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="43" r="3.4" fill="#f0d9b5"/><circle cx="42" cy="47" r="3.4" fill="#f0d9b5"/>',
+ poisson:'<path d="M13 31c8-12 22-12 30-1l7-7c2 5 2 11 0 16l-7-7c-8 11-22 11-30-1z" fill="#2b7fc4"/><path d="M27 23c4 5 4 11 0 16" stroke="#7cc0ee" stroke-width="2.5" fill="none"/><circle cx="20" cy="29" r="2" fill="#fff"/>',
+ pates:'<path d="M17 36c0-14 26-14 26 0M20 38c0-10 20-10 20 0M15 33c4-14 26-15 30 0" stroke="#f0a91b" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="30" cy="25" r="7" fill="#e8402a"/><path d="M30 20c2-4 6-5 9-4-1 4-5 6-9 4z" fill="#3f9b3a"/><path d="M15 38h30c-2 6-8 9-15 9s-13-3-15-9z" fill="#ffd034"/>',
+ oeufs:'<path d="M17 27c1-9 10-13 18-10 7 2 12 8 9 16-2 7-10 12-18 10-6-2-10-8-9-16z" fill="#fff" stroke="#f2dcc4" stroke-width="2"/><circle cx="31" cy="29" r="7.5" fill="#ffb81c"/><path d="M27 27c1-2 3-3 5-3" stroke="#ffe39a" stroke-width="2.5" fill="none" stroke-linecap="round"/>'};
+const FOND={vege:'#dff2d2',viande:'#ffdccb',poisson:'#d5ebfa',pates:'#ffe2dc',oeufs:'#ffeaa8'};
+const dessin=k=>`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="${FOND[k]||'#f8f1ea'}"/>${DES[k]||'<circle cx="30" cy="30" r="17" fill="#fff" stroke="#e6d6c6" stroke-width="2"/><circle cx="30" cy="30" r="10" fill="none" stroke="#e6d6c6" stroke-width="2"/>'}</svg>`;
+const nom=d=>cap(f(d,{weekday:'long',day:'numeric',month:'long'})),flem=i=>`<button data-flemme="${i}" aria-label="Flemme ce soir : mettre un plat facile">Flemme</button>`;
+function dessiner(){
+  sauver();
+  $('dates').textContent='Du '+f(jour(S.debut),{day:'numeric',month:'long'})+' au '+f(jour(S.debut,6),{day:'numeric',month:'long'});
+  $('pers').textContent=S.pers+(S.pers>1?' personnes':' personne');
+  $('maxSem').value=S.maxSem;$('maxWe').value=S.maxWe;
+  const nv=S.jours.filter(j=>j.vide).length;
+  $('retirer').textContent=nv===7?'Proposer une semaine':'Proposer autre chose';$('vider').disabled=nv===7;
+  $('jours').innerHTML=S.jours.map((j,i)=>{const r=byId.get(j.id),d=jour(S.debut,i);if(j.vide)return `<div class="jour">${dessin()}<div><div class="d">${nom(d)}</div><div class="mut rien">Rien de prévu</div></div><div class="act"><button data-changer="${i}">Proposer un plat</button>${flem(i)}</div></div>`;return `<div class="jour">${dessin(r.type)}<div><div class="d">${nom(d)}</div><button class="plat" data-voir="${r.id}">${esc(r.nom)}</button><div class="mut">${duree(r.temps_min)}, ${TYPES[r.type].toLowerCase()}${tags(r)}</div></div><div class="act"><button data-changer="${i}" ${j.garde?'disabled':''}>Changer</button><button data-garder="${i}" aria-pressed="${j.garde}">${j.garde?'Gardé':'Garder'}</button><button data-vider="${i}">Vider</button>${flem(i)}</div></div>`}).join('');
+  const L=courses(),tous=L.flatMap(x=>x[1]),n=tous.filter(a=>!a.ok).length+S.libres.filter(a=>!a.ok).length;
+  $('reste').textContent=n?n+(n>1?' articles à prendre':' article à prendre'):tous.length+S.libres.length?'Tout est pris':'Rien à acheter';
+  const art=(attr,a)=>`<label class="art${a.ok?' ok':''}"><input type="checkbox" ${attr} ${a.ok?'checked':''}><span>${esc(a.nom)}</span><b>${a.txt||''}</b></label>`;
+  $('liste').innerHTML=(S.libres.length?'<h2 class="rayon">Ajoutés à la main</h2>'+S.libres.map((a,i)=>art(`data-libre="${i}"`,a)).join(''):'')+L.map(([r,as])=>`<h2 class="rayon">${r}</h2>`+as.map(a=>art(`data-ing="${a.k}" data-n="${a.n}"`,a)).join('')).join('');
+  recettes();
+}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe');
+function recettes(){
+  const q=norm($('q').value.trim()),m=new Date().getMonth()+1,ty=[...filtre].filter(x=>TYPES[x]);
+  $('filtres').innerHTML=[['rapide','Rapide'],['airfryer','Air fryer'],['flemme','Flemme'],['saison','De saison'],...Object.entries(TYPES)].map(([k,v])=>`<button data-f="${k}" aria-pressed="${filtre.has(k)}">${v}</button>`).join('');
+  const L=R.filter(r=>(!filtre.has('rapide')||rapide(r))&&(!filtre.has('airfryer')||air(r))&&(!filtre.has('flemme')||r.tags.includes('flemme'))&&(!filtre.has('saison')||r.mois.includes(m))&&(!ty.length||ty.includes(r.type))&&(!q||norm(r.nom+' '+Object.keys(r.ingredients).map(k=>I[k].nom).join(' ')).includes(q))).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+  $('nb').textContent=L.length?L.length+(L.length>1?' recettes':' recette'):'Aucune recette ne correspond. Retirez un filtre ou changez la recherche.';
+  $('recs').innerHTML=L.map(r=>`<button class="rec" data-voir="${r.id}"><b>${esc(r.nom)}<small>${tags(r)}</small></b><span class="mut">${duree(r.temps_min)}</span></button>`).join('');
+}
+function fiche(id){const r=byId.get(id);
+  $('fiche').innerHTML=`<button id="fermer">Fermer</button><h2 id="dt">${esc(r.nom)}</h2><p class="mut">${duree(r.temps_min)}, ${TYPES[r.type].toLowerCase()}${tags(r)}</p><h3>Pour ${S.pers} ${S.pers>1?'personnes':'personne'}</h3><ul>${Object.entries(r.ingredients).map(([k,q])=>`<li class="i"><span>${esc(I[k].nom)}</span><b>${qrec(k,q*S.pers)}</b></li>`).join('')}</ul><h3>Préparation</h3><ol>${r.etapes.map(e=>`<li>${esc(e)}</li>`).join('')}</ol>${air(r)?`<h3>Au Ninja CRISPi Pro</h3><p>${esc(r.airfryer)}</p>`:''}<div class="poser"><select id="soir" aria-label="Soir">${S.jours.map((_,i)=>`<option value="${i}">${cap(f(jour(S.debut,i),{weekday:'long',day:'numeric',month:'long'}))}</option>`).join('')}</select><button class="main" data-poser="${id}">Mettre au menu</button></div>`;
+  $('dlg').showModal();$('dlg').scrollTop=0}
+function toast(t,ann){const b=$('toast');b.firstElementChild.textContent=t;b.lastElementChild.hidden=!ann;b.hidden=false;clearTimeout(timer);timer=setTimeout(()=>b.hidden=true,6000)}
+function agir(t,fn){avant=JSON.stringify(S);fn();dessiner();toast(t,true)}
+function route(){const v=['courses','recettes'].includes(location.hash.slice(1))?location.hash.slice(1):'semaine';
+  for(const x of['semaine','courses','recettes'])$('v-'+x).hidden=x!==v;
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('titre').textContent={semaine:'Menus de la semaine',courses:'Liste de courses',recettes:'Recettes'}[v];scrollTo(0,0)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+  if(x.voir)fiche(+x.voir);
+  else if(x.changer)agir(S.jours[+x.changer].vide?'Plat ajouté':'Plat changé',()=>{const i=+x.changer;S.jours[i]={id:choisir(i,S.jours[i].id),garde:false}});
+  else if(x.flemme)agir('Plat facile pour ce soir-là',()=>{const i=+x.flemme;S.jours[i]={id:choisir(i,S.jours[i].id,R.filter(r=>r.tags.includes('flemme'))),garde:false}});
+  else if(x.vider)agir('Soir vidé',()=>{S.jours[+x.vider]=VIDE()});
+  else if(x.garder){const j=S.jours[+x.garder];j.garde=!j.garde;dessiner()}
+  else if(x.f){filtre.has(x.f)?filtre.delete(x.f):filtre.add(x.f);recettes()}
+  else if(x.poser){const n=+$('soir').value;$('dlg').close();agir('Ajouté au menu',()=>{const id=+x.poser,o=S.jours.findIndex(j=>j.id===id);if(o>=0&&o!==n)S.jours[o]=S.jours[n];S.jours[n]={id,garde:true}})}
+  else if(b.id==='fermer')$('dlg').close()});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('toast').lastElementChild.onclick=()=>{if(avant){S=JSON.parse(avant);avant=null;dessiner()}$('toast').hidden=true};
+$('moins').onclick=()=>{S.pers=Math.max(1,S.pers-1);dessiner()};$('plus').onclick=()=>{S.pers=Math.min(12,S.pers+1);dessiner()};
+$('retirer').onclick=()=>S.jours.some(j=>j.vide)&&S.jours.some(j=>j.garde)&&S.jours.every(j=>j.garde||j.vide)||S.jours.every(j=>j.garde)?toast('Tous les plats sont gardés'):agir('Nouvelle proposition',tirer);
+$('vider').onclick=()=>agir('Semaine vidée',()=>{S.jours=S.jours.map(VIDE)});
+$('suivante').onclick=()=>agir('Semaine suivante prête',()=>{S.jours.forEach((j,i)=>{if(plein(j))S.histo[j.id]=iso(jour(S.debut,i))});const a=iso(new Date()),n=iso(jour(S.debut,7));S.debut=n<a?a:n;S.jours=[];S.coches={};S.libres=S.libres.filter(l=>!l.ok);tirer();scrollTo(0,0)});
+for(const i of['maxSem','maxWe'])$(i).onchange=()=>{S[i]=+$(i).value;sauver();toast('Appliqué au prochain tirage')};
+$('liste').addEventListener('change',e=>{const x=e.target.dataset;if(x.ing)e.target.checked?S.coches[x.ing]=+x.n:delete S.coches[x.ing];else S.libres[+x.libre].ok=e.target.checked;
+  const sel=x.ing?`[data-ing="${x.ing}"]`:`[data-libre="${x.libre}"]`;dessiner();$('liste').querySelector(sel).focus()});
+$('faj').onsubmit=e=>{e.preventDefault();const v=$('libre').value.trim();if(v){S.libres.push({nom:v,ok:false});$('libre').value='';dessiner()}};
+const texte=()=>[...S.libres.filter(a=>!a.ok).map(a=>a.nom),...courses().flatMap(([r,as])=>{const l=as.filter(a=>!a.ok);return l.length?['',r.toUpperCase(),...l.map(a=>a.nom+' '+a.txt)]:[]})].join('\n').trim();
+$('copier').onclick=()=>{const p=navigator.clipboard?navigator.clipboard.writeText(texte()):Promise.reject();p.then(()=>toast('Liste copiée'),()=>toast('Copie refusée par le navigateur'))};
+/* QR code : texte UTF-8, coupé en plusieurs codes au-delà de 650 octets pour rester lisible */
+const oct=s=>unescape(encodeURIComponent(s));
+function qr(n){
+  const parts=[''];for(const l of texte().split('\n')){const i=parts.length-1,s=parts[i]?parts[i]+'\n'+l:l;oct(s).length>650?parts.push(l):parts[i]=s}
+  $('fiche').innerHTML=`<button id="fermer">Fermer</button><h2 id="dt">Liste de courses${parts.length>1?` (${n+1} sur ${parts.length})`:''}</h2><p>Scannez ce code avec l'autre téléphone, copiez le texte affiché, puis collez-le dans une note.</p><canvas id="cqr" role="img" aria-label="QR code contenant la liste de courses"></canvas>${parts.length>1?'<button class="main" id="qrn">Code suivant</button>':''}`;
+  const q=new QRCode(-1,1);q.addData(oct(parts[n]));q.make();
+  const m=q.getModuleCount(),c=$('cqr'),e=8,x=c.getContext('2d');c.width=c.height=(m+8)*e;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.width);x.fillStyle='#000';
+  for(let r=0;r<m;r++)for(let k=0;k<m;k++)if(q.isDark(r,k))x.fillRect((k+4)*e,(r+4)*e,e,e);
+  if($('qrn'))$('qrn').onclick=()=>qr((n+1)%parts.length);
+  if(!$('dlg').open)$('dlg').showModal();
+  /* Taille en pixels entiers par module, sinon le code devient illisible */
+  const z=devicePixelRatio||1,l=Math.min($('fiche').clientWidth-24,440);c.style.width=Math.max(1,Math.floor(l*z/(m+8)))*(m+8)/z+'px';
+}
+$('qr').onclick=()=>texte()?qr(0):toast('La liste est vide');
+$('q').oninput=recettes;
+$('placard').textContent=cap(D.placard.join(', '))+'.';
+addEventListener('hashchange',route);
+if(S.jours.length!==7)tirer();
+const h=window.claude&&window.claude.hot;
+if(h&&h.snapshot)h.snapshot(()=>({q:$('q').value,l:$('libre').value,f:[...filtre]}));
+const go=d=>{if(d&&d.f){$('q').value=d.q||'';$('libre').value=d.l||'';filtre=new Set(d.f)}dessiner();route()};
+h&&h.ready?h.ready(go):go(h&&h.data);
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
