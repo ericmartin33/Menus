@@ -55,6 +55,7 @@ h1{font-size:clamp(28px,8vw,36px);line-height:1.05;font-weight:800;padding-right
 .jour .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .jour .act button{font-size:15px;padding:4px 8px;flex:1 1 auto}
 [aria-pressed=true]{background:var(--band);border-color:var(--ink);font-weight:800}
+.sem{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:14px}.sem button{font-size:15px;padding:4px 6px}
 .bas{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0}
 .bas button{flex:1 1 140px}.bas .main{flex-basis:100%}
 .regl{border-top:1px solid var(--line);padding:6px 0 20px}
@@ -63,8 +64,9 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 </style>
 <main class="w">
 <section id="v-semaine">
+  <div class="sem"><button id="precedente">Semaine précédente</button><button id="suivante">Semaine suivante</button></div>
   <div id="jours"></div>
-  <div class="bas"><button class="main" id="retirer">Proposer autre chose</button><button id="vider">Tout vider</button><button id="suivante">Semaine suivante</button></div>
+  <div class="bas"><button class="main" id="retirer">Proposer autre chose</button><button id="vider">Tout vider</button></div>
   <details class="regl"><summary>Réglages</summary>
     <label for="maxSem">Temps maximum en semaine<select id="maxSem"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 h</option></select></label>
     <label for="maxWe">Temps maximum le week-end<select id="maxWe"><option value="45">45 min</option><option value="60">1 h</option><option value="180">3 h</option></select></label>
@@ -1408,7 +1410,7 @@ const f=(d,o)=>d.toLocaleDateString('fr-FR',o),cap=s=>s[0].toUpperCase()+s.slice
 const duree=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 const rapide=r=>r.tags.includes('rapide'),air=r=>r.tags.includes('airfryer');
 const tags=r=>(rapide(r)?' <span class="rap">Rapide</span>':'')+(air(r)?' <span class="air">Air fryer</span>':'')+(r.tags.includes('flemme')?' <span class="fle">Flemme</span>':'');
-let S={debut:iso(new Date()),pers:4,maxSem:45,maxWe:180,jours:[],histo:{},coches:{},libres:[]},avant=null,filtre=new Set(),timer;
+let S={debut:iso(new Date()),pers:4,maxSem:45,maxWe:180,jours:[],histo:{},coches:{},libres:[],passe:null,futur:[]},avant=null,filtre=new Set(),timer;
 try{const x=JSON.parse(localStorage.getItem(CLE));if(x&&Array.isArray(x.jours)&&x.jours.every(j=>j.vide||byId.has(j.id)))S={...S,...x}}catch(e){}
 const sauver=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
 
@@ -1464,7 +1466,7 @@ function dessiner(){
   $('pers').textContent=S.pers+(S.pers>1?' personnes':' personne');
   $('maxSem').value=S.maxSem;$('maxWe').value=S.maxWe;
   const nv=S.jours.filter(j=>j.vide).length;
-  $('retirer').textContent=nv===7?'Proposer une semaine':'Proposer autre chose';$('vider').disabled=nv===7;
+  $('retirer').textContent=nv===7?'Proposer une semaine':'Proposer autre chose';$('vider').disabled=nv===7;$('precedente').disabled=!S.passe.length;
   $('jours').innerHTML=S.jours.map((j,i)=>{const r=byId.get(j.id),d=jour(S.debut,i);if(j.vide)return `<div class="jour">${dessin()}<div><div class="d">${nom(d)}</div><div class="mut rien">Rien de prévu</div></div><div class="act"><button data-changer="${i}">Proposer un plat</button>${flem(i)}</div></div>`;return `<div class="jour">${dessin(r.type)}<div><div class="d">${nom(d)}</div><button class="plat" data-voir="${r.id}">${esc(r.nom)}</button><div class="mut">${duree(r.temps_min)}, ${TYPES[r.type].toLowerCase()}${tags(r)}</div></div><div class="act"><button data-changer="${i}" ${j.garde?'disabled':''}>Changer</button><button data-garder="${i}" aria-pressed="${j.garde}">${j.garde?'Gardé':'Garder'}</button><button data-vider="${i}">Vider</button>${flem(i)}</div></div>`}).join('');
   const L=courses(),tous=L.flatMap(x=>x[1]),n=tous.filter(a=>!a.ok).length+S.libres.filter(a=>!a.ok).length;
   $('reste').textContent=n?n+(n>1?' articles à prendre':' article à prendre'):tous.length+S.libres.length?'Tout est pris':'Rien à acheter';
@@ -1544,7 +1546,22 @@ $('toast').lastElementChild.onclick=()=>{if(avant){S=JSON.parse(avant);avant=nul
 $('moins').onclick=()=>{S.pers=Math.max(1,S.pers-1);dessiner()};$('plus').onclick=()=>{S.pers=Math.min(12,S.pers+1);dessiner()};
 $('retirer').onclick=()=>S.jours.some(j=>j.vide)&&S.jours.some(j=>j.garde)&&S.jours.every(j=>j.garde||j.vide)||S.jours.every(j=>j.garde)?toast('Tous les plats sont gardés'):agir('Nouvelle proposition',tirer);
 $('vider').onclick=()=>agir('Semaine vidée',()=>{S.jours=S.jours.map(VIDE)});
-$('suivante').onclick=()=>agir('Semaine suivante prête',()=>{S.jours.forEach((j,i)=>{if(plein(j))S.histo[j.id]=iso(jour(S.debut,i))});const a=iso(new Date()),n=iso(jour(S.debut,7));S.debut=n<a?a:n;S.jours=[];S.coches={};S.libres=S.libres.filter(l=>!l.ok);tirer();scrollTo(0,0)});
+/* Semaines : passe et futur gardent menus, cases cochées et articles ajoutés */
+const ranger=()=>({debut:S.debut,jours:S.jours,coches:S.coches,libres:S.libres});
+const ouvrir=w=>{S.debut=w.debut;S.jours=w.jours.map(j=>plein(j)&&byId.has(j.id)?j:VIDE());S.coches=w.coches;S.libres=w.libres};
+/* Avant cette fonction, seules les dates des plats étaient gardées : on en reconstruit les semaines */
+function reconstruire(){const par={},L=[];for(const [id,d] of Object.entries(S.histo))if(d<S.debut&&byId.has(+id))par[d]=+id;
+  let ref=S.debut;for(;;){const ds=Object.keys(par).filter(d=>d<ref).sort();if(!ds.length||L.length>11)break;
+    const sept=iso(jour(ref,-7)),der=ds[ds.length-1],deb=der>=sept?sept:iso(jour(der,-6));
+    L.unshift({debut:deb,jours:Array.from({length:7},(_,i)=>{const id=par[iso(jour(deb,i))];return id?{id,garde:false}:VIDE()}),coches:{},libres:[]});ref=deb}
+  return L}
+if(!Array.isArray(S.passe))S.passe=reconstruire();
+$('precedente').onclick=()=>S.passe.length?agir('Semaine précédente',()=>{S.futur.push(ranger());ouvrir(S.passe.pop());scrollTo(0,0)}):0;
+$('suivante').onclick=()=>agir(S.futur.length?'Semaine suivante':'Nouvelle semaine prête',()=>{
+  S.jours.forEach((j,i)=>{if(plein(j))S.histo[j.id]=iso(jour(S.debut,i))});S.passe=[...S.passe,ranger()].slice(-12);
+  if(S.futur.length)ouvrir(S.futur.pop());
+  else{const a=iso(new Date()),n=iso(jour(S.debut,7));S.debut=n<a?a:n;S.jours=[];S.coches={};S.libres=S.libres.filter(l=>!l.ok).map(l=>({...l}));tirer()}
+  scrollTo(0,0)});
 for(const i of['maxSem','maxWe'])$(i).onchange=()=>{S[i]=+$(i).value;sauver();toast('Appliqué au prochain tirage')};
 $('liste').addEventListener('change',e=>{const x=e.target.dataset;if(x.ing)e.target.checked?S.coches[x.ing]=+x.n:delete S.coches[x.ing];else S.libres[+x.libre].ok=e.target.checked;
   const sel=x.ing?`[data-ing="${x.ing}"]`:`[data-libre="${x.libre}"]`;dessiner();$('liste').querySelector(sel).focus()});
